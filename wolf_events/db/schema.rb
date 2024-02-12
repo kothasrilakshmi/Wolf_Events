@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2024_02_11_201704) do
+ActiveRecord::Schema[7.1].define(version: 2024_02_12_001530) do
   create_table "admins", force: :cascade do |t|
     t.string "email"
     t.string "password_digest"
@@ -71,4 +71,9 @@ ActiveRecord::Schema[7.1].define(version: 2024_02_11_201704) do
     t.datetime "updated_at", null: false
   end
 
+  add_foreign_key "event_tickets", "attendees"
+  add_foreign_key "event_tickets", "events"
+  add_foreign_key "events", "rooms"
+  add_foreign_key "reviews", "attendees"
+  add_foreign_key "reviews", "events"
 end
