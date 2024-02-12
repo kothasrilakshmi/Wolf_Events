@@ -4,7 +4,7 @@ class ApplicationController < ActionController::Base
     helper_method :logged_in?
     def current_user
       if session[:attendee_id]
-        @current_user ||= Attendee.find(session[:attendee_id])
+        @current_user ||= Attendee.find_by(id: session[:attendee_id])
       else
         @current_user = nil
       end

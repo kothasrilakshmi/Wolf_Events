@@ -6,15 +6,11 @@ class SessionsController < ApplicationController
 
   def create
     attendee = Attendee.find_by_email(params[:email])
-    puts(params[:password])
-    puts(attendee.password_digest)
-    puts(attendee)
     if attendee && attendee.authenticate(params[:password])
       session[:attendee_id] = attendee.id
       redirect_to root_url
     else
-      puts("Hello")
-      flash.now[:alert] = "Email or password is invalid"
+      flash[:alert] = "Email or password is invalid"
       render "new"
     end
   end

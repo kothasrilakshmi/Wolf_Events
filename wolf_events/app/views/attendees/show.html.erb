@@ -3,8 +3,7 @@
 <%= render @attendee %>
 
 <div>
-  <%= link_to "Edit this attendee", edit_attendee_path(@attendee) %> |
-  <%= link_to "Back to attendees", attendees_path %>
-
+  <%= link_to "Edit this attendee", edit_attendee_path(@attendee) %> 
+  <% if !current_user %> | <%= link_to "Back to attendees", attendees_path %> <% end %>
   <%= button_to "Destroy this attendee", @attendee, method: :delete %>
 </div>

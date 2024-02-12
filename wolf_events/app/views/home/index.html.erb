@@ -1,4 +1,10 @@
 <h1>Wolf Events</h1>
-<p>Manage your Events</p>
-<%= link_to "Signup", signup_path %> or
-<%= link_to "Login", login_path %>
+<p>We help you to manage your Events at ease !!!</p>
+<% if current_user %>
+    Welcome <%= current_user.name %>!!!
+    <%= link_to "View your Profile", attendee_path(current_user) %>
+    <%= link_to "Logout", logout_path %>
+<% else %>
+    <%= link_to "Signup", signup_path %> or
+    <%= link_to "Login", login_path %>
+<% end %>
