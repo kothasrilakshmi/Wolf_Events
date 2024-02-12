@@ -18,7 +18,7 @@ class AdminsTest < ApplicationSystemTestCase
     fill_in "Credit card info", with: @admin.credit_card_info
     fill_in "Email", with: @admin.email
     fill_in "Name", with: @admin.name
-    fill_in "Password digest", with: @admin.password_digest
+    fill_in "Password", with: @admin.password
     fill_in "Phone", with: @admin.phone
     click_on "Create Admin"
 
@@ -34,7 +34,7 @@ class AdminsTest < ApplicationSystemTestCase
     fill_in "Credit card info", with: @admin.credit_card_info
     fill_in "Email", with: @admin.email
     fill_in "Name", with: @admin.name
-    fill_in "Password digest", with: @admin.password_digest
+    fill_in "Password", with: @admin.password
     fill_in "Phone", with: @admin.phone
     click_on "Update Admin"
 

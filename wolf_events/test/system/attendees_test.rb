@@ -18,7 +18,7 @@ class AttendeesTest < ApplicationSystemTestCase
     fill_in "Credit card info", with: @attendee.credit_card_info
     fill_in "Email", with: @attendee.email
     fill_in "Name", with: @attendee.name
-    fill_in "Password digest", with: @attendee.password_digest
+    fill_in "Password", with: @attendee.password
     fill_in "Phone", with: @attendee.phone
     click_on "Create Attendee"
 
@@ -34,7 +34,7 @@ class AttendeesTest < ApplicationSystemTestCase
     fill_in "Credit card info", with: @attendee.credit_card_info
     fill_in "Email", with: @attendee.email
     fill_in "Name", with: @attendee.name
-    fill_in "Password digest", with: @attendee.password_digest
+    fill_in "Password", with: @attendee.password
     fill_in "Phone", with: @attendee.phone
     click_on "Update Attendee"
 

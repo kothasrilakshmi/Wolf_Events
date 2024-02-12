@@ -17,7 +17,7 @@ class AttendeesControllerTest < ActionDispatch::IntegrationTest
 
   test "should create attendee" do
     assert_difference("Attendee.count") do
-      post attendees_url, params: { attendee: { address: @attendee.address, credit_card_info: @attendee.credit_card_info, email: @attendee.email, name: @attendee.name, password_digest: @attendee.password_digest, phone: @attendee.phone } }
+      post attendees_url, params: { attendee: { address: @attendee.address, credit_card_info: @attendee.credit_card_info, email: @attendee.email, name: @attendee.name, password: @attendee.password, phone: @attendee.phone } }
     end
 
     assert_redirected_to attendee_url(Attendee.last)
@@ -34,7 +34,7 @@ class AttendeesControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update attendee" do
-    patch attendee_url(@attendee), params: { attendee: { address: @attendee.address, credit_card_info: @attendee.credit_card_info, email: @attendee.email, name: @attendee.name, password_digest: @attendee.password_digest, phone: @attendee.phone } }
+    patch attendee_url(@attendee), params: { attendee: { address: @attendee.address, credit_card_info: @attendee.credit_card_info, email: @attendee.email, name: @attendee.name, password: @attendee.password, phone: @attendee.phone } }
     assert_redirected_to attendee_url(@attendee)
   end
 

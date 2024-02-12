@@ -65,6 +65,6 @@ class AdminsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def admin_params
-      params.require(:admin).permit(:email, :password_digest, :name, :phone, :address, :credit_card_info)
+      params.require(:admin).permit(:email, :password, :name, :phone, :address, :credit_card_info)
     end
 end

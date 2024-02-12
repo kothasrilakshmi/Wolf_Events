@@ -17,7 +17,7 @@ class AdminsControllerTest < ActionDispatch::IntegrationTest
 
   test "should create admin" do
     assert_difference("Admin.count") do
-      post admins_url, params: { admin: { address: @admin.address, credit_card_info: @admin.credit_card_info, email: @admin.email, name: @admin.name, password_digest: @admin.password_digest, phone: @admin.phone } }
+      post admins_url, params: { admin: { address: @admin.address, credit_card_info: @admin.credit_card_info, email: @admin.email, name: @admin.name, password: @admin.password, phone: @admin.phone } }
     end
 
     assert_redirected_to admin_url(Admin.last)
@@ -34,7 +34,7 @@ class AdminsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update admin" do
-    patch admin_url(@admin), params: { admin: { address: @admin.address, credit_card_info: @admin.credit_card_info, email: @admin.email, name: @admin.name, password_digest: @admin.password_digest, phone: @admin.phone } }
+    patch admin_url(@admin), params: { admin: { address: @admin.address, credit_card_info: @admin.credit_card_info, email: @admin.email, name: @admin.name, password: @admin.password, phone: @admin.phone } }
     assert_redirected_to admin_url(@admin)
   end
 

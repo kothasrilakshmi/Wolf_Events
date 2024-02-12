@@ -1,4 +1,5 @@
 class AttendeesController < ApplicationController
+  skip_before_action :authorized, only: [:new, :create]
   before_action :set_attendee, only: %i[ show edit update destroy ]
 
   # GET /attendees or /attendees.json
@@ -65,6 +66,6 @@ class AttendeesController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def attendee_params
-      params.require(:attendee).permit(:email, :password_digest, :name, :phone, :address, :credit_card_info)
+      params.require(:attendee).permit(:email, :password, :name, :phone, :address, :credit_card_info)
     end
 end
