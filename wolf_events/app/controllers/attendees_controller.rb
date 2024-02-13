@@ -51,10 +51,16 @@ class AttendeesController < ApplicationController
   # DELETE /attendees/1 or /attendees/1.json
   def destroy
     @attendee.destroy!
-
     respond_to do |format|
-      format.html { redirect_to attendees_url, notice: "Attendee was successfully destroyed." }
-      format.json { head :no_content }
+      if(logged_in?)
+        puts("Deleting own profile")
+        session[:attendee_id] = nil
+        puts(session[:attendee_id])
+        redirect_to root_url
+      else
+        format.html { redirect_to attendees_url, notice: "Attendee was successfully destroyed." }
+        format.json { head :no_content }
+      end
     end
   end
 
