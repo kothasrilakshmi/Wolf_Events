@@ -5,6 +5,8 @@ class ApplicationController < ActionController::Base
     def current_user
       if session[:attendee_id]
         @current_user ||= Attendee.find_by(id: session[:attendee_id])
+      elsif session[:admin_id]
+        @current_user ||= Admin.find_by(id: session[:admin_id])
       else
         @current_user = nil
       end

@@ -9,7 +9,4 @@
 #   end
 
 # Create a default admin user
-unless Admin.find_by(email: 'admin@example.com')
-    Admin.create!(email: 'admin@example.com', password: 'password@123', name: 'Admin User', phone: '1234567890', address: '123 Admin St.', credit_card_info: '0000-0000-0000-0000')
-end
 

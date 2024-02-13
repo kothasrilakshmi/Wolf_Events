@@ -1,5 +1,5 @@
 <p style="color: green"><%= notice %></p>
-
+<% if !current_user || current_user.email == "admin@gmail.com" %>
 <h1>Attendees</h1>
 
 <div id="attendees">
@@ -12,3 +12,7 @@
 </div>
 
 <%= link_to "New attendee", new_attendee_path %>
+<% else %>
+  <%= current_user.name %> You are not allowed to perform this action !!!
+<% end %>
+

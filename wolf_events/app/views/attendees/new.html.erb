@@ -1,9 +1,15 @@
-<h1>New attendee</h1>
+<% if !current_user || current_user.email == "admin@gmail.com" %>
+  <h1>New attendee</h1>
 
-<%= render "form", attendee: @attendee %>
+  <%= render "form", attendee: @attendee %>
 
-<br>
+  <br>
 
-<div>
-  <%= link_to "Back to attendees", attendees_path %>
-</div>
+  <div>
+  <% if current_user %>
+    <%= link_to "Back to attendees", attendees_path %>
+  <% end %>
+  </div>
+<% else %>
+  <%= current_user.name %> You are not allowed to perform this action !!!
+<% end %>

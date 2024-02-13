@@ -6,7 +6,7 @@ Rails.application.routes.draw do
   resources :event_tickets
   resources :events
   resources :attendees
-  resources :admins
+  resources :admins,only: [:show, :edit, :update]
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

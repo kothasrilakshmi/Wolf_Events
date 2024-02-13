@@ -67,7 +67,8 @@ class AttendeesController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_attendee
-      @attendee = Attendee.find(params[:id])
+      @attendee = Attendee.find_by(id: params[:id])
+      redirect_to(attendees_url, alert: "Attendee not found.") if @attendee.nil?
     end
 
     # Only allow a list of trusted parameters through.
