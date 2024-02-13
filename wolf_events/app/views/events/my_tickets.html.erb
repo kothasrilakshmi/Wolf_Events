@@ -1,0 +1,14 @@
+<!-- app/views/events/my_tickets.html.erb -->
+
+<h1>My Tickets</h1>
+
+<ul>
+  <% @tickets.each do |ticket| %>
+    <li>
+      <strong>Event:</strong> <%= ticket.event.name %> <br>
+      <strong>Date:</strong> <%= ticket.event.date %> <br>
+      <strong>Confirmation Number:</strong> <%= ticket.confirmation_number %>
+    </li>
+    <br>
+  <% end %>
+</ul>

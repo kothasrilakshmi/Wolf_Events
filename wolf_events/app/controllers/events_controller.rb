@@ -4,6 +4,9 @@ class EventsController < ApplicationController
   # GET /events or /events.json
   def index
     @events = Event.all
+    @events = @events.where(category: params[:category]) if params[:category].present?
+    @events = @events.where(date: params[:date]) if params[:date].present?
+    @events = @events.where('ticket_price <= ?', params[:max_price]) if params[:max_price].present?
   end
 
   # GET /events/1 or /events/1.json
@@ -13,6 +16,7 @@ class EventsController < ApplicationController
   # GET /events/new
   def new
     @event = Event.new
+    @rooms = Room.all
   end
 
   # GET /events/1/edit
@@ -22,7 +26,7 @@ class EventsController < ApplicationController
   # POST /events or /events.json
   def create
     @event = Event.new(event_params)
-
+    @rooms = Room.all
     respond_to do |format|
       if @event.save
         format.html { redirect_to event_url(@event), notice: "Event was successfully created." }
@@ -56,6 +60,40 @@ class EventsController < ApplicationController
       format.json { head :no_content }
     end
   end
+  # added by deepika
+  def book_ticket
+    @event = Event.find(params[:id])
+    if @event.seats_left > 0
+      @attendee = current_user # Assuming you have a current_user method for authentication
+      @event_ticket = EventTicket.new(event: @event, attendee: @attendee, confirmation_number: generate_confirmation_number)
+      if @event_ticket.save
+        flash[:success] = "Ticket booked successfully!"
+        redirect_to @event # Redirect to the event page or any other appropriate page
+      else
+        flash[:error] = "Failed to book ticket. Please try again."
+        redirect_to @event # Redirect to the event page or any other appropriate page
+      end
+    else
+      flash[:alert] = 'Event is fully booked.'
+      redirect_to @event
+    end
+  end
+
+  def my_tickets
+    @attendee = current_user
+    @tickets = @attendee.event_tickets
+  end
+
+  def cancel_ticket
+    @event_ticket = EventTicket.find(params[:id])
+    if @event_ticket.destroy
+      flash[:success] = "Ticket canceled successfully!"
+    else
+      flash[:error] = "Failed to cancel ticket. Please try again."
+    end
+    redirect_to my_tickets_path # Redirect to the page displaying the attendee's tickets
+  end
+  #end of dee code
 
   private
     # Use callbacks to share common setup or constraints between actions.
@@ -66,5 +104,11 @@ class EventsController < ApplicationController
     # Only allow a list of trusted parameters through.
     def event_params
       params.require(:event).permit(:name, :room_id, :category, :date, :start_time, :end_time, :ticket_price, :seats_left)
+    end
+    def generate_confirmation_number
+      loop do
+        confirmation_number = SecureRandom.hex(6)
+        return confirmation_number unless EventTicket.exists?(confirmation_number: confirmation_number)
+      end
     end
 end

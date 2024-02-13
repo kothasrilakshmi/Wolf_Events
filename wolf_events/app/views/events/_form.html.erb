@@ -17,9 +17,10 @@
   </div>
 
   <div>
-    <%= form.label :room_id, style: "display: block" %>
-    <%= form.number_field :room_id %>
+  <%= form.label :room_id, "Room", style: "display: block" %>
+  <%= form.select :room_id, options_for_select(@rooms.map { |room| [room.location, room.id] }) %>
   </div>
+
 
   <div>
     <%= form.label :category, style: "display: block" %>
