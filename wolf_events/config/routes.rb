@@ -4,7 +4,11 @@ Rails.application.routes.draw do
   resources :reviews
   resources :rooms
   resources :event_tickets
-  resources :events
+  resources :events do
+    post 'book_ticket', on: :member
+    get 'my_tickets', on: :collection
+    delete 'cancel_ticket', on: :member
+  end
   resources :attendees
   resources :admins
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
@@ -19,4 +23,6 @@ Rails.application.routes.draw do
   get 'signup', to: "attendees#new", as: 'signup'
   get 'login', to: "sessions#new", as: 'login'
   get 'logout', to: "sessions#destroy", as: 'logout'
+  get 'my_tickets', to: 'events#my_tickets', as: 'my_tickets'
+  delete 'cancel_ticket/:id', to: 'events#cancel_ticket', as: 'cancel_ticket'
 end

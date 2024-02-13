@@ -7,6 +7,7 @@ class SessionsController < ApplicationController
   def create
     attendee = Attendee.find_by_email(params[:email])
     puts(params[:password])
+    puts(params[:email])
     puts(attendee.password_digest)
     puts(attendee)
     if attendee && attendee.authenticate(params[:password])
