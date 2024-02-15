@@ -12,13 +12,12 @@
   <% end %>
 
   <div>
-    <%= form.label :attendee_id, style: "display: block" %>
-    <%= form.number_field :attendee_id %>
+    <%= form.hidden_field :attendee_id, value: @review.attendee_id  %>
   </div>
 
   <div>
     <%= form.label :event_id, style: "display: block" %>
-    <%= form.number_field :event_id %>
+    <%= form.collection_select :event_id, @events, :id, :name, { include_blank: true }, { required: true } %>
   </div>
 
   <div>
