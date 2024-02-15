@@ -4,6 +4,7 @@ class EventsController < ApplicationController
   # GET /events or /events.json
   def index
     @events = Event.all
+    @events = @events.where(name: params[:event_name]) if params[:event_name].present?
     @events = @events.where(category: params[:category]) if params[:category].present?
     @events = @events.where(date: params[:date]) if params[:date].present?
     @events = @events.where('ticket_price <= ?', params[:max_price]) if params[:max_price].present?
@@ -21,6 +22,7 @@ class EventsController < ApplicationController
 
   # GET /events/1/edit
   def edit
+    @rooms = Room.all
   end
 
   # POST /events or /events.json

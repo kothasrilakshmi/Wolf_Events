@@ -1,9 +1,12 @@
 <p style="color: green"><%= notice %></p>
-
+<% if current_user.email == @attendee.email || current_user.email == "admin@gmail.com" %>
   <%= render @attendee %>
 
   <div>
-    <%= link_to "Edit this attendee", edit_attendee_path(@attendee) %> 
+    <%= link_to "Edit", edit_attendee_path(@attendee) %> 
     <% if !current_user %> | <%= link_to "Back to attendees", attendees_path %> <% end %>
-    <%= button_to "Destroy this attendee", @attendee, method: :delete %>
+    <%= button_to "Destroy", @attendee, method: :delete %> 
   </div>
+<% else %>
+  <%= current_user.name %> You are not allowed to perform this action !!!
+<% end %>

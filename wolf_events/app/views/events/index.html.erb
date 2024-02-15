@@ -2,6 +2,14 @@
 
 <h1>Events</h1>
 
+<%= form_tag events_path, method: :get do %>
+  <strong>Event Name:</strong><%= text_field_tag :event_name%>
+  <strong>Category:</strong><%= select_tag :category, options_for_select(['Concerts', 'Sports', 'Arts & Theatre']), include_blank: true %>
+  <strong>Date of the event:</strong><%= date_field_tag :date %>
+  <strong>Max ticket price</strong><%= number_field_tag :max_price %>
+  <%= submit_tag 'Search' %>
+<% end %>
+
 <div id="events">
   <% @events.each do |event| %>
     <div class="event">
@@ -19,12 +27,7 @@
 
 
 <%= link_to "New event", new_event_path, class: 'btn btn-primary' %>
-<%= form_tag events_path, method: :get do %>
-  <%= select_tag :category, options_for_select(['Concerts', 'Sports', 'Arts & Theatre']), include_blank: true %>
-  <%= date_field_tag :date %>
-  <%= number_field_tag :max_price %>
-  <%= submit_tag 'Search' %>
-<% end %>
+
 
 
 

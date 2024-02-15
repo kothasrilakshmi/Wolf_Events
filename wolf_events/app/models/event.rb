@@ -12,4 +12,13 @@ class Event < ApplicationRecord
     validates :end_time, presence: true
     validates :ticket_price, presence: true, numericality: { greater_than_or_equal_to: 0 }
     validates :seats_left, presence: true, numericality: { greater_than_or_equal_to: 0 }
+    validate :seats_left_not_greater_than_capacity
+
+    private
+
+  def seats_left_not_greater_than_capacity
+    if room.present? && seats_left > room.capacity
+      errors.add(:seats_left, "cannot be greater than the room's capacity of #{room.capacity}")
+    end
+  end
 end

@@ -11,6 +11,10 @@
   </head>
 
   <body>
+    <%= link_to "Home Page", root_url %> |
+    <% if  logged_in? %>
+      Logged in as <%= current_user.name %>!!!
+    <% end %>
     <%= yield %>
   </body>
 </html>

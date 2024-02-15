@@ -18,18 +18,22 @@
 
   <div>
   <%= form.label :room_id, "Room", style: "display: block" %>
-  <%= form.select :room_id, options_for_select(@rooms.map { |room| [room.location, room.id] }) %>
+  <% if event.room_id.nil? %>
+    <%= form.select :room_id, options_for_select(@rooms.map { |room| [room.location, room.id] }) %>
+  <% else %>
+    <%= form.select :room_id, options_for_select(@rooms.map { |room| [room.location, room.id] }, selected: event.room_id) %>
+  <% end %>
   </div>
 
 
   <div>
     <%= form.label :category, style: "display: block" %>
-    <%= form.text_field :category %>
+    <%= form.select :category, options_for_select(['Concerts', 'Sports', 'Arts & Theatre']) %>
   </div>
 
   <div>
     <%= form.label :date, style: "display: block" %>
-    <%= form.datetime_field :date %>
+    <%= form.date_field :date %>
   </div>
 
   <div>

@@ -12,15 +12,23 @@ class EventTicketsController < ApplicationController
 
   # GET /event_tickets/new
   def new
+    puts(params[:event_id])
     @event_ticket = EventTicket.new
+    @event_ticket.attendee_id = current_user.id if current_user.id.present?
+    @event_ticket.event_id = params[:event_id] if params[:event_id].present?
+    @event_ticket.room_id = params[:room_id] if params[:room_id].present?
   end
 
   # GET /event_tickets/1/edit
   def edit
+    @event_ticket.attendee_id = current_user.id if current_user.id.present?
+    @event_ticket.event_id = params[:event_id] if params[:event_id].present?
+    @event_ticket.room_id = params[:room_id] if params[:room_id].present?
   end
 
   # POST /event_tickets or /event_tickets.json
   def create
+    puts(event_ticket_params)
     @event_ticket = EventTicket.new(event_ticket_params)
 
     respond_to do |format|
@@ -49,6 +57,10 @@ class EventTicketsController < ApplicationController
 
   # DELETE /event_tickets/1 or /event_tickets/1.json
   def destroy
+    @event_ticket.attendee_id = current_user.id if current_user.id.present?
+    @event_ticket.event_id = params[:event_id] if params[:event_id].present?
+    @event_ticket.room_id = params[:room_id] if params[:room_id].present?
+  
     @event_ticket.destroy!
 
     respond_to do |format|

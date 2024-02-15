@@ -1,3 +1,4 @@
+<% if current_user.email == "admin@gmail.com" %>
 <h1>Editing admin</h1>
 
 <%= render "form", admin: @admin %>
@@ -7,3 +8,6 @@
 <div>
   <%= link_to "Show this admin", @admin %> 
 </div>
+<% else %>
+  <%= current_user.name %> You are not allowed to perform this action !!!
+<% end %>

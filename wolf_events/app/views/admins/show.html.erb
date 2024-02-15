@@ -1,7 +1,13 @@
 <p style="color: green"><%= notice %></p>
+<% if current_user.email == "admin@gmail.com" %>
 
 <%= render @admin %>
 
 <div>
   <%= link_to "Edit this admin", edit_admin_path(@admin) %>
+  <%= button_to "Destroy this event", @admin, method: :delete %>
+
 </div>
+<% else %>
+  <%= current_user.name %> You are not allowed to perform this action !!!
+<% end %>
