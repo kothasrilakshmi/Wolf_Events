@@ -5,7 +5,8 @@
 <div>
   <%= link_to "Edit this event", edit_event_path(@event) %> ||
   <%= link_to "Back to events", events_path %> || 
-  <%= link_to 'Book Ticket for this event', new_event_ticket_path(event_id: @event.id,room_id: @event.room_id) %>
+  <%= link_to 'Book Ticket', new_event_transaction_path(event_id: @event.id), class: 'btn btn-primary' %>
+
 
 
   <%= button_to "Destroy this event", @event, method: :delete %>
