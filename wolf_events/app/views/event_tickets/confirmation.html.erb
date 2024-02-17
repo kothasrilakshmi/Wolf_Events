@@ -1,0 +1,14 @@
+<!-- app/views/event_tickets/confirmation.html.erb -->
+<h1>Booking Confirmation</h1>
+
+<% if @last_ticket.present? %>
+  <p>Thank you for booking! Here are your ticket details:</p>
+  <p>Event: <%= @last_ticket.event.name %></p>
+  <p>Date: <%= @last_ticket.event.date %></p>
+  <p>Number of Tickets: <%= @last_ticket.number_of_tickets %></p>
+  <!-- Include other details you want to show -->
+<% else %>
+  <p>Could not find your ticket details.</p>
+<% end %>
+
+<%= link_to 'Back to Events', events_path %>

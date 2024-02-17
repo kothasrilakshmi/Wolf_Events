@@ -1,5 +1,6 @@
 class EventsController < ApplicationController
   before_action :set_event, only: %i[ show edit update destroy ]
+  
 
   # GET /events or /events.json
   def index
@@ -15,20 +16,33 @@ class EventsController < ApplicationController
   end
 
   # GET /events/new
-  def new
-    @event = Event.new
-    @rooms = Room.all
-  end
+    def new
+      @event = Event.new
+      if params[:room_id].present?
+        @date = DateTime.parse(params[:date])
+        @start_time = DateTime.parse(params[:start_time])
+        @end_time = DateTime.parse(params[:end_time])
+        @room = Room.find_by(id: params[:room_id])
+        @location = @room.location if @room
+      end
+    end
+
 
   # GET /events/1/edit
   def edit
-    @rooms = Room.all
+    @room = @event.room
   end
 
   # POST /events or /events.json
   def create
     @event = Event.new(event_params)
-    @rooms = Room.all
+    if params[:event][:room_id].present?
+      @room = Room.find_by(id: params[:event][:room_id])
+      if @room.nil?
+        flash[:alert] = "Room not found. Please select a valid room."
+        return redirect_to new_event_path
+      end
+    end
     respond_to do |format|
       if @event.save
         format.html { redirect_to event_url(@event), notice: "Event was successfully created." }
@@ -47,6 +61,7 @@ class EventsController < ApplicationController
         format.html { redirect_to event_url(@event), notice: "Event was successfully updated." }
         format.json { render :show, status: :ok, location: @event }
       else
+        @rooms = Room.all
         format.html { render :edit, status: :unprocessable_entity }
         format.json { render json: @event.errors, status: :unprocessable_entity }
       end
@@ -63,37 +78,37 @@ class EventsController < ApplicationController
     end
   end
   # added by deepika
-  def book_ticket
-    @event = Event.find(params[:id])
-    if @event.seats_left > 0
-      @attendee = current_user # Assuming you have a current_user method for authentication
-      @event_ticket = EventTicket.new(event: @event, attendee: @attendee, confirmation_number: generate_confirmation_number)
-      if @event_ticket.save
-        flash[:success] = "Ticket booked successfully!"
-        redirect_to @event # Redirect to the event page or any other appropriate page
-      else
-        flash[:error] = "Failed to book ticket. Please try again."
-        redirect_to @event # Redirect to the event page or any other appropriate page
-      end
-    else
-      flash[:alert] = 'Event is fully booked.'
-      redirect_to @event
-    end
-  end
+  ##def book_ticket
+    #@event = Event.find(params[:id])
+  #  if @event.seats_left > 0
+   #   @attendee = current_user # Assuming you have a current_user method for authentication
+    #  @event_ticket = EventTicket.new(event: @event, attendee: @attendee, confirmation_number: generate_confirmation_number)
+     # if @event_ticket.save
+      #  flash[:success] = "Ticket booked successfully!"
+       # redirect_to @event # Redirect to the event page or any other appropriate page
+     # else
+      #  flash[:error] = "Failed to book ticket. Please try again."
+       # redirect_to @event # Redirect to the event page or any other appropriate page
+     # end
+    #else
+     # flash[:alert] = 'Event is fully booked.'
+      #redirect_to @event
+    #end
+  #end
 
   def my_tickets
     @attendee = current_user
-    @tickets = @attendee.event_tickets
+    @tickets = @attendee.event_tickets.includes(:event) # Eager-load events to reduce database queries
   end
 
   def cancel_ticket
-    @event_ticket = EventTicket.find(params[:id])
-    if @event_ticket.destroy
-      flash[:success] = "Ticket canceled successfully!"
+    ticket = current_user.event_tickets.find_by(id: params[:id])
+    if ticket && ticket.event.date > Date.today
+      ticket.destroy
+      redirect_to my_tickets_path, notice: "Ticket was successfully canceled."
     else
-      flash[:error] = "Failed to cancel ticket. Please try again."
+      redirect_to my_tickets_path, alert: "Ticket cannot be canceled."
     end
-    redirect_to my_tickets_path # Redirect to the page displaying the attendee's tickets
   end
   #end of dee code
 
@@ -107,6 +122,16 @@ class EventsController < ApplicationController
     def event_params
       params.require(:event).permit(:name, :room_id, :category, :date, :start_time, :end_time, :ticket_price, :seats_left)
     end
+    
+    def confirmation
+      # Assuming current_attendee is a helper method that returns the currently logged-in attendee
+      @last_ticket = current_user.event_tickets.where(event_id: params[:event_id]).order(created_at: :desc).first
+      unless @last_ticket
+        redirect_to events_path, alert: "No recent ticket booking found."
+      end
+    end
+
+
     def generate_confirmation_number
       loop do
         confirmation_number = SecureRandom.hex(6)
