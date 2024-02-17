@@ -10,22 +10,29 @@ class TransactionsController < ApplicationController
     @transaction = Transaction.new(transaction_params)
     @transaction.attendee = current_user
     @transaction.event = @event
-
-    if @event.seats_left < @transaction.number_of_tickets
-      flash.now[:alert] = 'Sorry, the event is fully booked.'
-      render :new and return
-    end
-
+    @transaction.number_of_tickets = @transaction.number_of_tickets.to_i # Convert to integer here
     @transaction.total_price = @event.ticket_price * @transaction.number_of_tickets
+  
+    respond_to do |format|
+      if @event.seats_left >= @transaction.number_of_tickets && @transaction.save
+        update_event_seats_left(@transaction.number_of_tickets)
 
-    if @transaction.save
-      update_event_seats_left(@transaction.number_of_tickets)
-      redirect_to confirmation_event_tickets_path, notice: 'Transaction completed successfully!'
-    else
-      flash.now[:alert] = 'Unable to process the transaction. ' + @transaction.errors.full_messages.to_sentence
-      render :new
+        format.html { redirect_to confirmation_event_tickets_path, notice: 'Transaction completed successfully!' }
+        format.turbo_stream do
+          flash.now[:notice] = 'Transaction completed successfully!'
+          render turbo_stream: turbo_stream.update('flash', partial: 'layouts/flash', locals: { flash: flash.to_hash })
+        end
+      else
+        flash.now[:alert] = @event.seats_left < @transaction.number_of_tickets.to_i ? 'Sorry, the event is fully booked.' : 'Unable to process the transaction.'
+
+        format.html { render :new, status: :unprocessable_entity }
+        format.turbo_stream do
+          render turbo_stream: turbo_stream.update('flash', partial: 'layouts/flash', locals: { flash: flash }), status: :unprocessable_entity
+        end
+      end
     end
   end
+  
   
 
   private

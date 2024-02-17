@@ -29,9 +29,18 @@ Rails.application.routes.draw do
     get :confirmation, on: :collection # This should not be expecting an ID
   end
 
+  resources :admins do
+    collection do
+      get 'tickets', action: :show_all_tickets # This maps to the show_all_tickets action
+    end
+  end
+  
+
   # Custom routes for tickets
   get 'my_tickets', to: 'events#my_tickets', as: 'my_tickets'
   delete 'cancel_ticket/:id', to: 'events#cancel_ticket', as: 'cancel_ticket'
+
+  get 'admins/tickets', to: 'admins#show_all_tickets', as: 'admin_tickets'
   
   # Health Check route
   get "up" => "rails/health#show", as: :rails_health_check

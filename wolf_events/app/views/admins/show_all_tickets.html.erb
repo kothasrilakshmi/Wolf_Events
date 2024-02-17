@@ -1,0 +1,28 @@
+<!-- app/views/admins/show_all_tickets.html.erb -->
+
+<h1>All Tickets</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Event</th>
+      <th>Attendee</th>
+      <th>Number of Tickets</th>
+      <th>Purchased At</th>
+      <!-- Add other columns as needed -->
+    </tr>
+  </thead>
+  <tbody>
+    <% @tickets.each do |ticket| %>
+      <tr>
+        <td><%= ticket.id %></td>
+        <td><%= ticket.event.name %></td>
+        <td><%= ticket.attendee.name %></td>
+        <td><%= ticket.number_of_tickets %></td>
+        <td><%= ticket.created_at.strftime("%Y-%m-%d %H:%M") %></td>
+        <!-- Add other data as needed -->
+      </tr>
+    <% end %>
+  </tbody>
+</table>

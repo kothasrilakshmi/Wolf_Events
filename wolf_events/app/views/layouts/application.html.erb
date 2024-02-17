@@ -12,9 +12,14 @@
 
   <body>
     <%= link_to "Home Page", root_url %> |
-    <% if  logged_in? %>
+    <% if logged_in? %>
       Logged in as <%= current_user.name %>!!!
     <% end %>
+
+    <% flash.each do |type, message| %>
+      <div class="flash <%= type %>"><%= message %></div>
+    <% end %>
+
     <%= yield %>
   </body>
 </html>
