@@ -25,7 +25,12 @@ Attendee.create!(
 )
 
 Attendee.create([
-  { email: 'john.doe@example.com', password_digest: BCrypt::Password.create('john123'), name: 'John Doe', phone: '123-456-7890', address: '123 Maple Street, Somewhere, ST, 12345', credit_card_info: '1234-5678-9012-3456' },
+  { email: 'john.doe@example.com',
+   password_digest: BCrypt::Password.create('john123'),
+    name: 'John Doe',
+     phone: '123-456-7890',
+      address: '123 Maple Street, Somewhere, ST, 12345', 
+      credit_card_info: '1234-5678-9012-3456' },
   { email: 'jane.smith@example.com', password_digest: BCrypt::Password.create('jane456'), name: 'Jane Smith', phone: '098-765-4321', address: '456 Oak Avenue, Anytown, AT, 67890', credit_card_info: '6543-2109-8765-4321' }
 ])
 

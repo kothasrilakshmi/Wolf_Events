@@ -36,6 +36,7 @@ Rails.application.routes.draw do
   resources :reviews
   resources :rooms
   resources :attendees
+  resources :event_tickets
   resources :admins, only: [:show, :edit, :update]
 
   # Events, Transactions, and Event Tickets

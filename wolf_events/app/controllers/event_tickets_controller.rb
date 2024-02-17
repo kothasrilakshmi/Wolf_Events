@@ -10,6 +10,7 @@ class EventTicketsController < ApplicationController
 
   # GET /event_tickets/1 or /event_tickets/1.json
   def show
+    @event_ticket = EventTicket.find(params[:id])
   end
 
   
