@@ -10,8 +10,10 @@ class SessionsController < ApplicationController
       session[:attendee_id] = attendee.id
       redirect_to root_url
     else
-      flash[:alert] = "Email or password is invalid"
-      render "new"
+      flash.now[:alert] = "Email or password is invalid"
+      respond_to do |format|
+        format.html { render "new", notice:"Email or password is invalid" }
+        end
     end
   end
 

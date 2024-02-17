@@ -70,6 +70,33 @@ class RoomsController < ApplicationController
       @end_time = DateTime.parse(params[:end_time]).strftime("%H:%M:%S") if params[:end_time].present?
       @start_time = DateTime.parse(@date.to_s+" "+@start_time.to_s) if params[:start_time].present?
       @end_time = DateTime.parse(@date.to_s+" "+@end_time.to_s) if params[:end_time].present?
+      if @end_time.nil? || @start_time.nil? || @date.nil? || @extra.nil?
+        flash.now[:alert] = "Cant be nill"
+        respond_to do |format|
+        format.html { redirect_to new_event_path,notice: "Event was not created due to wrong time selections."}
+        format.turbo_stream { render turbo_stream: turbo_stream.update("flash_messages", partial: "flash_messages") }
+      end
+    end
+      if @end_time <= @start_time
+        flash.now[:alert] = "End time must be after start time."
+        respond_to do |format|
+        format.html { redirect_to new_event_path,notice: "Event was not created due to wrong time selections."}
+        format.turbo_stream { render turbo_stream: turbo_stream.update("flash_messages", partial: "flash_messages") }
+      end
+      end
+      if @extra != "new_record"
+        @event = Event.find(@extra) 
+        @event.date = DateTime.parse(@date.to_s)
+        @event.start_time = DateTime.parse(@start_time.to_s)
+        @event.end_time = DateTime.parse(@end_time.to_s)
+        if @event.save
+          # If the event saves successfully
+          flash[:notice] = 'Event times updated successfully.'
+        else
+          # If the event does not save successfully
+          flash[:alert] = 'Could not update event times.'
+        end
+      end
       @available_rooms = Room.all.select { |room| room.is_available?(@start_time, @end_time) }
     end
   
