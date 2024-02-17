@@ -1,20 +1,74 @@
 <!DOCTYPE html>
 <html>
-  <head>
-    <title>WolfEvents</title>
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <%= csrf_meta_tags %>
-    <%= csp_meta_tag %>
+<head>
+  <title>WolfEvents</title>
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+  <%= stylesheet_link_tag 'application', media: 'all', 'data-turbo-track': 'reload' %>
+  <!-- Remove the javascript_pack_tag or make sure webpacker is installed correctly -->
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+    .navbar {
+      background-color: #d3d3d3;
+      overflow: hidden;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .navbar a, .navbar span {
+      color: #222;
+      text-align: center;
+      padding: 14px 16px;
+      text-decoration: none;
+    }
+    .navbar a:hover {
+      background-color: #fff;
+      color: black;
+    }
+    .logged-in-info {
+      order: 1; /* Position in the middle */
+      flex-grow: 1;
+      text-align: center;
+    }
+    .flash {
+      padding: 10px;
+      background-color: #f44336;
+      color: white;
+      margin-bottom: 15px;
+    }
+    .flash.notice {
+      background-color: #4CAF50;
+    }
+  </style>
+</head>
+<body>
 
-    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
-    <%= javascript_importmap_tags "application" %>
-  </head>
-
-  <body>
-    <%= link_to "Home Page", root_url %> |
-    <% if  logged_in? %>
-      Logged in as <%= current_user.name %>!!!
+<div class="navbar">
+  <%= link_to 'Home Page', root_path, class: 'navbar-brand' %>
+  <% if logged_in? %>
+    <span class="logged-in-info">Logged in as <%= current_user.name %></span>
+  <% end %>
+  <div class="navbar-right">
+    <% if logged_in? %>
+      <%= link_to 'Logout', logout_path, method: :delete %>
+    <% else %>
+      <%= link_to 'Login', login_path %>
+      <%= link_to 'Sign Up', signup_path %>
     <% end %>
-    <%= yield %>
-  </body>
+  </div>
+</div>
+
+<% flash.each do |type, message| %>
+  <div class="flash <%= type %>"><%= message %></div>
+<% end %>
+
+<%= yield %>
+
+</body>
 </html>
