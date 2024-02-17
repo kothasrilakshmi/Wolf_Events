@@ -1,5 +1,17 @@
 <p style="color: green"><%= notice %></p>
 
+<%= form_with(url: reviews_path, method: :get, local: true) do |form| %>
+  <div>
+    <%= form.label :attendee_email, "Attendee Email" %>
+    <%= form.text_field :attendee_email %>
+  </div>
+  <div>
+    <%= form.label :event_name, "Event Name" %>
+    <%= form.text_field :event_name %>
+  </div>
+  <%= form.submit "Filter" %>
+<% end %>
+
 <h1>Reviews</h1>
 
 <div id="reviews">

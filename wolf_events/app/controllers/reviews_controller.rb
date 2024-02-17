@@ -4,6 +4,17 @@ class ReviewsController < ApplicationController
   # GET /reviews or /reviews.json
   def index
     @reviews = Review.all
+
+    
+    if params[:attendee_email].present?
+      # Assuming you have a name field in your attendee model
+      @reviews = @reviews.joins(:attendee).where("LOWER(attendees.email) LIKE LOWER(?)", "%#{params[:attendee_email]}%")
+    end
+
+    if params[:event_name].present?
+      # Assuming you have a name field in your event model
+      @reviews = @reviews.joins(:event).where("LOWER(events.name) LIKE LOWER(?)", "%#{params[:event_name]}%")
+    end
   end
 
   # GET /reviews/1 or /reviews/1.json
