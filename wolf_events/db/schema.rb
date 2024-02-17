@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2024_02_15_042804) do
+ActiveRecord::Schema[7.1].define(version: 2024_02_16_024137) do
   create_table "admins", force: :cascade do |t|
     t.string "email"
     t.string "password_digest"
@@ -47,9 +47,9 @@ ActiveRecord::Schema[7.1].define(version: 2024_02_15_042804) do
     t.string "name"
     t.integer "room_id"
     t.string "category"
-    t.datetime "date"
-    t.datetime "start_time"
-    t.datetime "end_time"
+    t.date "date"
+    t.time "start_time"
+    t.time "end_time"
     t.decimal "ticket_price"
     t.integer "seats_left"
     t.datetime "created_at", null: false

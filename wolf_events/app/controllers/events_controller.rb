@@ -45,15 +45,29 @@ class EventsController < ApplicationController
     end
     respond_to do |format|
       if @event.save
+        # If the event is successfully saved, it means it passed all validations including room availability
         format.html { redirect_to event_url(@event), notice: "Event was successfully created." }
         format.json { render :show, status: :created, location: @event }
       else
-        format.html { render :new, status: :unprocessable_entity }
+        # If saving the event fails, it will automatically include any custom validation errors you've added
+        # This includes the room availability check if you've implemented it in the Event model
+        format.html { render :new, status: :unprocessable_entity, locals: { rooms: @rooms } }
         format.json { render json: @event.errors, status: :unprocessable_entity }
       end
     end
   end
 
+  def room_availability
+    # Check for any existing events in the same room and on the same date that overlap with the new event's timing
+    overlapping_events = Event.where(room_id: room_id, date: date)
+                              .where.not(id: id) # Exclude self for existing records
+                              .where('(start_time < ? AND end_time > ?) OR (start_time < ? AND end_time > ?)', end_time, start_time, start_time, end_time)
+  
+    if overlapping_events.exists?
+      errors.add(:base, 'The room is already reserved for the selected time slot on this date.')
+    end
+  end
+  
   # PATCH/PUT /events/1 or /events/1.json
   def update
     respond_to do |format|
@@ -121,5 +135,5 @@ class EventsController < ApplicationController
     # Only allow a list of trusted parameters through.
     def event_params
       params.require(:event).permit(:name, :room_id, :category, :date, :start_time, :end_time, :ticket_price, :seats_left)
-    end
+s    end
 end
