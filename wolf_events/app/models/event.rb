@@ -32,5 +32,5 @@ class Event < ApplicationRecord
       errors.add(:end_time, "must be after the start time")
     end
   end
-end
+
 end

@@ -77,24 +77,6 @@ class EventsController < ApplicationController
       format.json { head :no_content }
     end
   end
-  # added by deepika
-  ##def book_ticket
-    #@event = Event.find(params[:id])
-  #  if @event.seats_left > 0
-   #   @attendee = current_user # Assuming you have a current_user method for authentication
-    #  @event_ticket = EventTicket.new(event: @event, attendee: @attendee, confirmation_number: generate_confirmation_number)
-     # if @event_ticket.save
-      #  flash[:success] = "Ticket booked successfully!"
-       # redirect_to @event # Redirect to the event page or any other appropriate page
-     # else
-      #  flash[:error] = "Failed to book ticket. Please try again."
-       # redirect_to @event # Redirect to the event page or any other appropriate page
-     # end
-    #else
-     # flash[:alert] = 'Event is fully booked.'
-      #redirect_to @event
-    #end
-  #end
 
   def my_tickets
     @attendee = current_user
@@ -112,16 +94,7 @@ class EventsController < ApplicationController
   end
   #end of dee code
 
-  private
-    # Use callbacks to share common setup or constraints between actions.
-    def set_event
-      @event = Event.find(params[:id])
-    end
-
-    # Only allow a list of trusted parameters through.
-    def event_params
-      params.require(:event).permit(:name, :room_id, :category, :date, :start_time, :end_time, :ticket_price, :seats_left)
-    end
+  
     
     def confirmation
       # Assuming current_attendee is a helper method that returns the currently logged-in attendee
@@ -137,5 +110,16 @@ class EventsController < ApplicationController
         confirmation_number = SecureRandom.hex(6)
         return confirmation_number unless EventTicket.exists?(confirmation_number: confirmation_number)
       end
+    end
+
+    private
+    # Use callbacks to share common setup or constraints between actions.
+    def set_event
+      @event = Event.find(params[:id])
+    end
+
+    # Only allow a list of trusted parameters through.
+    def event_params
+      params.require(:event).permit(:name, :room_id, :category, :date, :start_time, :end_time, :ticket_price, :seats_left)
     end
 end
