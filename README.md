@@ -32,6 +32,10 @@ Password: admin@123
 5. View all the upcoming events that are available: Click on the "View all events" option on the user's home page.
 6. Buy a ticket for specific event: Click on the "view all events" option on the user's home page, select the event you want to attend, and click on "show this event" and click on Book ticket link.
 
+## Events
+
+![Local Image](wolf_events/img/events.jpeg)
+
 ## Installation
 
 1. Clone the repository: git clone https://github.ncsu.edu/skotha2/WolfEvents.git
@@ -40,6 +44,8 @@ Password: admin@123
 4. Create and setup the database: rails db:create db:migrate db:seed
 5. Start the server: rails server
 6. Access the application in your browser at http://localhost:3000
+
+
 
 
 
