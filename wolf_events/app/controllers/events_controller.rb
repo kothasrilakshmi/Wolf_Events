@@ -31,6 +31,10 @@ class EventsController < ApplicationController
   # GET /events/1/edit
   def edit
     @room = @event.room
+    if params[:room_id].present?
+      @room = Room.find_by(id: params[:room_id])
+      @location = @room.location if @room
+    end
   end
 
   # POST /events or /events.json

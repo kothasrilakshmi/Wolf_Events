@@ -1,9 +1,9 @@
-
-<div>
-  <%= flash[:alert]%>
-</div>
+<% if flash[:alert] %>
+  <div class="alert"><%= flash[:alert] %></div>
+<% end %>
 <h1>Login</h1>
-<%= form_tag sessions_path do |form| %>
+<%= form_with url: sessions_path, local: true, data: { turbo: false } do |form| %>
+
   <div class="field">
     <%= label_tag :email %>
     <%= text_field_tag :email %>
