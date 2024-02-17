@@ -1,21 +1,66 @@
-<p id=”notice”><%= notice %></p>
-<h1>Wolf Events</h1>
-<p>We help you to manage your Events at ease !!!</p>
-<% if current_user %>
-    Welcome <%= current_user.name %>!!! </br> </br>
+<style>
+  body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 20px;
+  }
+  #notice {
+    color: #2c3e50;
+    font-weight: bold;
+  }
+  .container {
+    max-width: 1200px;
+    margin: auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+  h1 {
+    color: #3498db;
+  }
+  .welcome-message {
+    color: #34495e;
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+  .link-list {
+    list-style: none;
+    padding: 0;
+  }
+  .link-list li {
+    display: inline;
+    margin-right: 10px;
+  }
+  .link-list li a {
+    text-decoration: none;
+    color: #3498db;
+    font-weight: bold;
+  }
+</style>
+
+<div class="container">
+  <p id="notice"><%= notice %></p>
+  <h1>Wolf Events</h1>
+  <p class="welcome-message">We help you to manage your Events at ease !!!</p>
+  <% if current_user %>
+    <p>Welcome <%= current_user.name %>!!!</p>
     <% if current_user.email == "admin@gmail.com" %>
-        <%= link_to "View your Profile", attendee_path(current_user) %> ||
-        <%= link_to "View all attendees", attendees_path %> ||
-        <%= link_to "View all events", events_path %> ||
-        <%= link_to "View all reviews", reviews_path %> ||
-        <%= link_to "View all rooms" , rooms_path %> ||
-        <%= link_to "View all booked tickets", admin_tickets_path %> ||
+      <ul class="link-list">
+        <li><%= link_to "View your Profile", attendee_path(current_user) %></li>
+        <li><%= link_to "View all attendees", attendees_path %></li>
+        <li><%= link_to "View all events", events_path %></li>
+        <li><%= link_to "View all reviews", reviews_path %></li>
+        <li><%= link_to "View all rooms", rooms_path %></li>
+        <li><%= link_to "View all booked tickets", admin_tickets_path %></li>
+      </ul>
     <% else %>
-        <%= link_to "View your Profile", attendee_path(current_user) %> </br>
-        <%= link_to "View all events", events_path %> </br>
+      <p><%= link_to "View your Profile", attendee_path(current_user) %></p>
+      <p><%= link_to "View all events", events_path %></p>
     <% end %>
-    <%= link_to "Logout", logout_path %>
-<% else %>
-    <%= link_to "Signup", signup_path %> or
-    <%= link_to "Login", login_path %>
-<% end %>
+    <p><%= link_to "Logout", logout_path, style: "color: red; font-weight: bold;" %></p>
+  <% else %>
+    <p><%= link_to "Signup", signup_path %> or <%= link_to "Login", login_path %></p>
+  <% end %>
+</div>
