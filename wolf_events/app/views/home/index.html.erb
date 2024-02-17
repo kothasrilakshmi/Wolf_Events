@@ -2,7 +2,7 @@
 <h1>Wolf Events</h1>
 <p>We help you to manage your Events at ease !!!</p>
 <% if current_user %>
-    Welcome <%= current_user.name %>!!!
+    Welcome <%= current_user.name %>!!! </br> </br>
     <% if current_user.email == "admin@gmail.com" %>
         <%= link_to "View your Profile", attendee_path(current_user) %> ||
         <%= link_to "View all attendees", attendees_path %> ||
@@ -11,7 +11,8 @@
         <%= link_to "View all rooms" , rooms_path %> ||
         <%= link_to "View all booked tickets", admin_tickets_path %> ||
     <% else %>
-        <%= link_to "View your Profile", attendee_path(current_user) %>
+        <%= link_to "View your Profile", attendee_path(current_user) %> </br>
+        <%= link_to "View all events", events_path %> </br>
     <% end %>
     <%= link_to "Logout", logout_path %>
 <% else %>

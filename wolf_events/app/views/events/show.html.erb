@@ -2,13 +2,16 @@
 
 <%= render @event %>
 
+<% if current_user.email == "admin@gmail.com" %>
 <div>
   <%= link_to "Edit this event", edit_event_path(@event) %> ||
+<% end %>
   <%= link_to "Back to events", events_path %> || 
   <%= link_to 'Book Ticket', new_event_transaction_path(event_id: @event.id), class: 'btn btn-primary' %>
 
 
-
+  <% if current_user.email == "admin@gmail.com" %>
   <%= button_to "Destroy this event", @event, method: :delete %>
+  <% end %>
 </div>
 

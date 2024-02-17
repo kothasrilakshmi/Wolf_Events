@@ -1,34 +1,26 @@
 <% if event.errors.any? %>
-  <div id="error_explanation">
-    <h2><%= pluralize(event.errors.count, "error") %> prohibited this event from being saved:</h2>
-    <ul>
-      <% event.errors.full_messages.each do |message| %>
-        <li><%= message %></li>
-      <% end %>
-    </ul>
-  </div>
-<% end %>
+    <div style="color: red">
+      <h2><%= pluralize(event.errors.count, "error") %> prohibited this event from being saved:</h2>
 
-<%= form_with(model: event) do |form| %>
-  <div>
-    <%= form.label :name %>
-    <%= form.text_field :name %>
-  </div>
+      <ul>
+        <% event.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
 
-  <div>
-    <%= form.label :room_id, "Room" %>
-    <%= form.select :room_id, options_for_select(@rooms.map { |room| [room.location, room.id] }) %>
-  </div>
-
-  <div>
-    <%= form.label :category %>
-    <%= form.select :category, options_for_select(['Concerts', 'Sports', 'Arts & Theatre'], event.category) %>
-  </div>
-
+<%= form_with url: available_rooms_path, method: :get do |form| %>
   <div>
     <%= form.label :date %>
     <%= form.date_field :date %>
   </div>
+
+  <% if @event.new_record? %>
+   <%= form.hidden_field :extra, value: 'new_record' %>
+  <% else %>
+  <%= form.hidden_field :extra, value: @event.id %>
+  <% end %>
 
   <div>
     <%= form.label :start_time %>
@@ -40,6 +32,51 @@
     <%= form.time_field :end_time %>
   </div>
 
+
+  <%= form.submit "Find Available Rooms" %>
+<% end %>
+
+<%= form_with(model: event) do |form| %>
+  
+
+  <div>
+    <%= form.label :name %>
+    <%= form.text_field :name %>
+  </div>
+
+  <% if @room || event.room!=nil%>
+  <div>
+  <%= form.label :date, style: "display: block" %>
+  <%= form.date_field :date, value: @date, readonly: true %>
+</div>
+
+<div>
+  <%= form.label :start_time, style: "display: block" %>
+  <%= form.time_field :start_time, value: @start_time, readonly: true  %>
+</div>
+
+<div>
+  <%= form.label :end_time, style: "display: block" %>
+  <%= form.time_field :end_time, value: @end_time, readonly: true %>
+</div>
+
+  <div>
+    <%= form.label :room, "Room", style: "display: block" %>
+    <% if @room %> <%= form.text_field :room, value: @room.location, readonly: true %> 
+    <%= form.hidden_field :room_id, value: @room.id %>
+    <% else %>
+    <%= form.text_field :room.location , readonly: true %>
+    <% end %>
+    
+  </div>
+<% end %>
+
+  <div>
+    <%= form.label :category, style: "display: block" %>
+    <%= form.select :category, options_for_select(['Concerts', 'Sports', 'Arts & Theatre', 'Miscellaneous/Family – Private']) %>
+  </div>
+
+ 
   <div>
     <%= form.label :ticket_price %>
     <%= form.text_field :ticket_price %>
@@ -49,8 +86,8 @@
     <%= form.label :seats_left %>
     <%= form.number_field :seats_left %>
   </div>
-
   <div>
+    
     <%= form.submit %>
   </div>
 <% end %>

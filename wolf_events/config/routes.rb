@@ -4,6 +4,26 @@ Rails.application.routes.draw do
   # Sessions and Home
   get 'sessions/new'
   get 'home/index'
+  resources :reviews
+  get 'rooms/search', to: 'rooms#search', as: 'search_rooms'
+  get 'rooms/available', to: 'rooms#available', as: 'available_rooms'
+  get 'rooms/select_room', to: 'rooms#select_room', as: 'select_room'
+  resources :rooms
+  resources :event_tickets
+  resources :events do
+    post 'book_ticket', on: :member
+    get 'my_tickets', on: :collection
+    delete 'cancel_ticket', on: :member
+  end
+  resources :attendees
+  resources :admins,only: [:show, :edit, :update]
+  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
+
+  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
+  # Can be used by load balancers and uptime monitors to verify that the app is live.
+
+
+  # Defines the root path route ("/")
   root "home#index"
   resources :sessions, only: [:new, :create, :destroy]
   

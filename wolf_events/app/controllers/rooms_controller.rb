@@ -57,13 +57,40 @@ class RoomsController < ApplicationController
     end
   end
 
-  private
+ 
+
+    def search
+      # This action will just render the search form
+    end
+  
+    def available
+      @extra = params[:extra] if params[:extra].present?
+      @date = DateTime.parse(params[:date]).to_date if params[:date].present?
+      @start_time = DateTime.parse(params[:start_time]).strftime("%H:%M:%S") if params[:start_time].present?
+      @end_time = DateTime.parse(params[:end_time]).strftime("%H:%M:%S") if params[:end_time].present?
+      @start_time = DateTime.parse(@date.to_s+" "+@start_time.to_s) if params[:start_time].present?
+      @end_time = DateTime.parse(@date.to_s+" "+@end_time.to_s) if params[:end_time].present?
+      @available_rooms = Room.all.select { |room| room.is_available?(@start_time, @end_time) }
+    end
+  
+
+    def select_room
+      @room_id = params[:room_id]
+      # Redirect to the new event page with the selected room_id
+      redirect_to new_event_path(room_id: @room_id)
+    end
+
+    # Only allow a list of trusted parameters through.
+    private
     # Use callbacks to share common setup or constraints between actions.
     def set_room
       @room = Room.find(params[:id])
     end
+    
+    def available_room_params
+      params.require(:room).permit(:start_time, :end_time)
+    end
 
-    # Only allow a list of trusted parameters through.
     def room_params
       params.require(:room).permit(:location, :capacity)
     end

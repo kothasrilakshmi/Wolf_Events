@@ -1,0 +1,21 @@
+<% if @start_time.present? && @end_time.present? && @date.present?%>
+<h1>Available Rooms </h1>
+
+<% if @available_rooms.present? %>
+  <% @available_rooms.each do |room| %>
+    
+    <p><%= room.location %> (Capacity: <%= room.capacity %>)</p>
+    
+    <% if @extra=="new_record" %>
+  <%= link_to 'Select', new_event_path(room_id: room.id, start_time: @start_time, end_time: @end_time, date: @date), method: :get %>
+<% else %>
+  <%= link_to 'Select', edit_event_path(id: @extra,room_id: room.id, start_time: @start_time, end_time: @end_time, date: @date), method: :get %>
+<% end %>
+    <% end %>
+<% else %>
+  <p>No available rooms found for the selected dates.</p>
+<% end %>
+<%else %>
+  <p>No date selected.</p>
+<% end %>
+
