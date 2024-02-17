@@ -1,6 +1,4 @@
-<% if flash[:alert] %>
-  <div class="alert"><%= flash[:alert] %></div>
-<% end %>
+<p style="color: red"><%= notice %></p>
 <h1>Login</h1>
 <%= form_with url: sessions_path, local: true, data: { turbo: false } do |form| %>
 

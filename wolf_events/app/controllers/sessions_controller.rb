@@ -12,9 +12,8 @@ class SessionsController < ApplicationController
     else
       flash.now[:alert] = "Email or password is invalid"
       respond_to do |format|
-        format.html { render "new" }
-        format.turbo_stream { render turbo_stream: turbo_stream.update("flash_messages", partial: "flash_messages") }
-      end
+        format.html { render "new", notice:"Email or password is invalid" }
+        end
     end
   end
 
