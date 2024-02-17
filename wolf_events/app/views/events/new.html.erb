@@ -1,4 +1,4 @@
-<h1>New event</h1>
+<% if current_user.email == "admin@gmail.com" %><h1>New event</h1>
 
 <%= render "form", event: @event %>
 
@@ -6,4 +6,8 @@
 
 <div>
   <%= link_to "Back to events", events_path %>
-</div>
+</div> <% end %>
+<% if current_user.email != "admin@gmail.com" %>
+<%= current_user.name %> You are not allowed to perform this action !!!
+<% end %>
+

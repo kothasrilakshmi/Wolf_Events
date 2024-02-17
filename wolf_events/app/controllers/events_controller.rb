@@ -15,20 +15,33 @@ class EventsController < ApplicationController
   end
 
   # GET /events/new
-  def new
-    @event = Event.new
-    @rooms = Room.all
-  end
+    def new
+      @event = Event.new
+      if params[:room_id].present?
+        @date = DateTime.parse(params[:date])
+        @start_time = DateTime.parse(params[:start_time])
+        @end_time = DateTime.parse(params[:end_time])
+        @room = Room.find_by(id: params[:room_id])
+        @location = @room.location if @room
+      end
+    end
+
 
   # GET /events/1/edit
   def edit
-    @rooms = Room.all
+    @room = @event.room
   end
 
   # POST /events or /events.json
   def create
     @event = Event.new(event_params)
-    @rooms = Room.all
+    if params[:event][:room_id].present?
+      @room = Room.find_by(id: params[:event][:room_id])
+      if @room.nil?
+        flash[:alert] = "Room not found. Please select a valid room."
+        return redirect_to new_event_path
+      end
+    end
     respond_to do |format|
       if @event.save
         format.html { redirect_to event_url(@event), notice: "Event was successfully created." }
@@ -47,6 +60,7 @@ class EventsController < ApplicationController
         format.html { redirect_to event_url(@event), notice: "Event was successfully updated." }
         format.json { render :show, status: :ok, location: @event }
       else
+        @rooms = Room.all
         format.html { render :edit, status: :unprocessable_entity }
         format.json { render json: @event.errors, status: :unprocessable_entity }
       end

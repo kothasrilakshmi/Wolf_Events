@@ -4,7 +4,7 @@
 
 <%= form_tag events_path, method: :get do %>
   <strong>Event Name:</strong><%= text_field_tag :event_name%>
-  <strong>Category:</strong><%= select_tag :category, options_for_select(['Concerts', 'Sports', 'Arts & Theatre']), include_blank: true %>
+  <strong>Category:</strong><%= select_tag :category, options_for_select(['Concerts', 'Sports', 'Arts & Theatre', 'Miscellaneous/Family – Private']), include_blank: true %>
   <strong>Date of the event:</strong><%= date_field_tag :date %>
   <strong>Max ticket price</strong><%= number_field_tag :max_price %>
   <%= submit_tag 'Search' %>
@@ -16,6 +16,7 @@
       <h2><%= event.name %></h2>
       <p><strong>Category:</strong> <%= event.category %></p>
       <p><strong>Date:</strong> <%= event.date %></p>
+      <p><strong>Room:</strong> <%= event.room.location %></p>
       <p><strong>Start Time:</strong> <%= event.start_time.strftime('%I:%M %p') %></p>
       <p><strong>End Time:</strong> <%= event.end_time.strftime('%I:%M %p') %></p>
       <p><strong>Ticket Price:</strong> <%= number_to_currency(event.ticket_price) %></p>
@@ -25,8 +26,9 @@
   <% end %>
 </div>
 
-
-<%= link_to "New event", new_event_path, class: 'btn btn-primary' %>
+<% if current_user.email == "admin@gmail.com" %>
+  <%= link_to "New event", new_event_path, class: 'btn btn-primary' %>
+<% end %>
 
 
 
