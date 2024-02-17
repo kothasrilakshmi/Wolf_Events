@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2024_02_12_001530) do
+ActiveRecord::Schema[7.1].define(version: 2024_02_15_042804) do
   create_table "admins", force: :cascade do |t|
     t.string "email"
     t.string "password_digest"
@@ -40,6 +40,7 @@ ActiveRecord::Schema[7.1].define(version: 2024_02_12_001530) do
     t.string "confirmation_number"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "number_of_tickets"
   end
 
   create_table "events", force: :cascade do |t|
@@ -71,9 +72,22 @@ ActiveRecord::Schema[7.1].define(version: 2024_02_12_001530) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "transactions", force: :cascade do |t|
+    t.integer "attendee_id", null: false
+    t.integer "event_id", null: false
+    t.integer "number_of_tickets"
+    t.decimal "total_price"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["attendee_id"], name: "index_transactions_on_attendee_id"
+    t.index ["event_id"], name: "index_transactions_on_event_id"
+  end
+
   add_foreign_key "event_tickets", "attendees"
   add_foreign_key "event_tickets", "events"
   add_foreign_key "events", "rooms"
   add_foreign_key "reviews", "attendees"
   add_foreign_key "reviews", "events"
+  add_foreign_key "transactions", "attendees"
+  add_foreign_key "transactions", "events"
 end

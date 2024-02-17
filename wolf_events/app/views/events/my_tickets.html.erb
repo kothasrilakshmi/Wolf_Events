@@ -1,14 +1,16 @@
 <!-- app/views/events/my_tickets.html.erb -->
-
 <h1>My Tickets</h1>
 
-<ul>
+<% if @tickets.any? %>
   <% @tickets.each do |ticket| %>
-    <li>
-      <strong>Event:</strong> <%= ticket.event.name %> <br>
-      <strong>Date:</strong> <%= ticket.event.date %> <br>
-      <strong>Confirmation Number:</strong> <%= ticket.confirmation_number %>
-    </li>
-    <br>
+    <div class="ticket">
+      <p><strong>Event:</strong> <%= ticket.event.name %></p>
+      <p><strong>Date:</strong> <%= ticket.event.date %></p>
+      <p><strong>Number of Tickets:</strong> <%= ticket.number_of_tickets %></p>
+      <!-- Add more details as needed -->
+    </div>
   <% end %>
-</ul>
+<% else %>
+  <p>You have no tickets booked.</p>
+<% end %>
+

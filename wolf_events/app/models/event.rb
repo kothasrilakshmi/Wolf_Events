@@ -1,8 +1,8 @@
 class Event < ApplicationRecord
-    belongs_to :room
-    has_many :event_tickets, dependent: :destroy
-    has_many :attendees, through: :event_tickets
-    has_many :reviews, dependent: :destroy
+  belongs_to :room
+  has_many :event_tickets, dependent: :destroy
+  has_many :attendees, through: :event_tickets
+  has_many :reviews, dependent: :destroy
 
     validates :name, presence: true
     validates :room_id, presence: true
@@ -15,7 +15,7 @@ class Event < ApplicationRecord
     validate :seats_left_not_greater_than_capacity
     validate :end_time_after_start_time
 
-    private
+  private
 
     def set_default_seats_left
       self.seats_left ||= 0
@@ -32,4 +32,5 @@ class Event < ApplicationRecord
       errors.add(:end_time, "must be after the start time")
     end
   end
+end
 end

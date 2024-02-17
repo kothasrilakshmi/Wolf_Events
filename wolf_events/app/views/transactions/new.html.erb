@@ -1,0 +1,27 @@
+<!-- app/views/transactions/new.html.erb -->
+<%= form_for [@event, Transaction.new] do |f| %>
+  <!-- Your form fields for the transaction -->
+
+  <div class="field">
+    <%= f.label :number_of_tickets, "Number of Tickets" %>
+    <%= f.number_field :number_of_tickets, min: 1, id: "number_of_tickets", data: { price_per_ticket: @event.ticket_price } %>
+  </div>
+
+  <p id="total_price">Total Price: $0</p>
+
+  <%= f.submit "Purchase Tickets" %>
+<% end %>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+  var numberInput = document.getElementById("number_of_tickets");
+  var totalPriceDisplay = document.getElementById("total_price");
+  var pricePerTicket = parseFloat(numberInput.dataset.pricePerTicket);
+
+  numberInput.addEventListener("input", function() {
+    var numberOfTickets = parseInt(this.value, 10) || 0;
+    var totalPrice = numberOfTickets * pricePerTicket;
+    totalPriceDisplay.textContent = "Total Price: $" + totalPrice.toFixed(2);
+  });
+});
+</script>
