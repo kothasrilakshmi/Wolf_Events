@@ -58,16 +58,17 @@ class AdminsController < ApplicationController
   end
 
   def show_all_tickets
-    @tickets = EventTicket.all.includes(:event, :attendee)
+    @tickets = EventTicket.all
     # The 'includes' method is used to eager load associated 'event' and 'attendee' to prevent N+1 query problem.
+  end
+
+  def set_admin
+    @admin = Admin.all
   end
 
   private
     # Use callbacks to share common setup or constraints between actions.
-    def set_admin
-      @admin = Admin.find(params[:id])
-    end
-
+    
     # Only allow a list of trusted parameters through.
     def admin_params
       params.require(:admin).permit(:email, :password, :name, :phone, :address, :credit_card_info)

@@ -25,8 +25,11 @@ class ReviewsController < ApplicationController
   def new
     @review = Review.new
     @review.attendee_id = current_user.id if current_user.id.present?
-    @events = Event.joins(:event_tickets).where(event_tickets: { attendee_id: current_user.id }).where('date < ?', Date.today)
-    
+    @events = Event.joins(:event_tickets)
+               .where(event_tickets: { attendee_id: current_user.id })
+               #.where('events.date < ?', Date.today)
+
+   
   end
 
   # GET /reviews/1/edit

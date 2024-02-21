@@ -5,7 +5,7 @@
 
 <div>
   <%= link_to "Edit this admin", edit_admin_path(@admin) %>
-  <%= button_to "Destroy this event", @admin, method: :delete %>
+  <%= button_to "Destroy this event", current_user , method: :delete %>
 
 </div>
 <% else %>

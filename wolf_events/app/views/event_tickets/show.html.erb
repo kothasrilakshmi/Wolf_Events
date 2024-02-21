@@ -1,29 +1,39 @@
-<!-- app/views/events/show.html.erb -->
-<!-- ... existing event details ... -->
+<p style="color: green"><%= notice %></p>
+
+<%= render @event %>
 
 <% if @event.seats_left > 0 %>
-  <%= form_for [@event, Transaction.new], html: { id: "booking_form" } do |f| %>
+  <%= form_with url: book_ticket_event_path(@event), id: "booking_form", method: :post do |f| %>
     <div class="field">
-      <%= f.label :number_of_tickets, "Number of tickets" %>
-      <%= f.number_field :number_of_tickets, min: 1, max: @event.seats_left, id: "number_of_tickets", data: { price_per_ticket: @event.ticket_price } %>
+      <%= label_tag :number_of_tickets, "Number of tickets" %>
+      <%= number_field_tag :number_of_tickets, 1, min: 1, max: @event.seats_left, id: "number_of_tickets", data: { price_per_ticket: @event.ticket_price } %>
     </div>
 
     <p id="total_price">Total Price: $0</p>
 
     <div class="actions">
-      <%= f.submit "Book Tickets", class: 'btn btn-primary' %>
+      <%= submit_tag "Book Tickets", class: 'btn btn-primary' %>
     </div>
   <% end %>
 <% else %>
   <p>This event is sold out.</p>
 <% end %>
 
+<% if current_user.email == "admin@gmail.com" %>
+  <div>
+    <%= link_to "Edit this event", edit_event_path(@event) %> ||
+    <%= button_to "Destroy this event", @event, method: :delete %>
+  </div>
+<% end %>
+
+<%= link_to "Back to events", events_path %>
+
 <script>
   // JavaScript to update the total price based on the number of tickets
   document.addEventListener('turbolinks:load', function() {
     const numberInput = document.getElementById('number_of_tickets');
     const totalPriceDisplay = document.getElementById('total_price');
-    const pricePerTicket = parseFloat(numberInput.dataset.pricePerTicket);
+    const pricePerTicket = parseFloat(numberInput.dataset.price_per_ticket);
 
     numberInput.addEventListener('input', function() {
       const numberOfTickets = parseInt(this.value, 10) || 0;

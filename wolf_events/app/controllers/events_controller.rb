@@ -75,6 +75,23 @@ class EventsController < ApplicationController
     end
   end
 
+  def book_ticket
+    @event = Event.find(params[:id])
+    number_of_tickets = params[:number_of_tickets].to_i
+  
+    if @event.seats_left >= number_of_tickets
+      # Create an EventTicket for the current user and the event
+      EventTicket.create!(attendee: current_user, event: @event, number_of_tickets: number_of_tickets)
+  
+      # Update the number of seats left
+      @event.update!(seats_left: @event.seats_left - number_of_tickets)
+      redirect_to confirmation_event_tickets_path, notice: "Tickets booked successfully!"
+    else
+      redirect_to @event, alert: "Not enough seats available."
+    end
+  end
+  
+
   # DELETE /events/1 or /events/1.json
   def destroy
     @event.event_tickets.destroy_all
@@ -112,13 +129,14 @@ class EventsController < ApplicationController
 
   
     
-    def confirmation
-      # Assuming current_attendee is a helper method that returns the currently logged-in attendee
-      @last_ticket = current_user.event_tickets.where(event_id: params[:event_id]).order(created_at: :desc).first
-      unless @last_ticket
-        redirect_to events_path, alert: "No recent ticket booking found."
-      end
+  def confirmation
+    @ticket = EventTicket.find(params[:ticket_id])
+    @total_price = params[:total_price].to_f
+
+    unless @ticket && @ticket.attendee == current_user
+      redirect_to events_path, alert: 'No recent ticket booking found.'
     end
+  end
 
 
     def generate_confirmation_number

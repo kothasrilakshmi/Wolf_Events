@@ -47,14 +47,12 @@
   <% if current_user %>
     <p>Welcome <%= current_user.name %>!!!</p>
     <% if current_user.email == "admin@gmail.com" %>
-      <ul class="link-list">
-        <li><%= link_to "View your Profile", attendee_path(current_user) %></li>
-        <li><%= link_to "View all attendees", attendees_path %></li>
-        <li><%= link_to "View all events", events_path %></li>
-        <li><%= link_to "View all reviews", reviews_path %></li>
-        <li><%= link_to "View all rooms", rooms_path %></li>
-        <li><%= link_to "View all booked tickets", admin_tickets_path %></li>
-      </ul>
+        <%= link_to "View your Profile", attendee_path(current_user) %> ||
+        <%= link_to "View all attendees", attendees_path %> ||
+        <%= link_to "View all events", events_path %> ||
+        <%= link_to "View all reviews", reviews_path %> ||
+        <%= link_to "View all rooms" , rooms_path %> ||
+        <%= link_to "View all booked tickets", event_tickets_path %> ||
     <% else %>
       <p><%= link_to "View your Profile", attendee_path(current_user) %></p>
       <p><%= link_to "View all events", events_path %></p>

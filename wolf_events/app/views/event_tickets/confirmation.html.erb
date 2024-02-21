@@ -1,7 +1,8 @@
 <!-- app/views/event_tickets/confirmation.html.erb -->
-<h1>Booking Confirmation</h1>
+
 
 <% if @last_ticket.present? %>
+  <h1>Booking Confirmation</h1>
   <p>Thank you for booking! Here are your ticket details:</p>
   <p>Event: <%= @last_ticket.event.name %></p>
   <p>Date: <%= @last_ticket.event.date %></p>

@@ -1,22 +1,22 @@
 <div id="<%= dom_id event_ticket %>">
-  <p>
-    <strong>Attendee:</strong>
-    <%= @event_ticket.attendee.name %>
-  </p>
+<p>
+  <strong>Attendee:</strong>
+  <%= Attendee.find(event_ticket.attendee_id).name %>
+</p>
 
-  <p>
-    <strong>Event:</strong>
-    <%= @event_ticket.event.name %>
-  </p>
+<p>
+  <strong>Event:</strong>
+  <%= Event.find(event_ticket.event_id).name %>
+</p>
 
-  <p>
-    <strong>Room:</strong>
-    <%= @event_ticket.event.room.location %>
-  </p>
+<p>
+  <strong>Room:</strong>
+  <%= Room.find(Event.find(event_ticket.event_id).room_id).location %>
+</p>
 
-  <p>
-    <strong>Confirmation number:</strong>
-    <%= event_ticket.confirmation_number %>
-  </p>
-
+<p>
+  <strong>Confirmation number:</strong>
+  <%= event_ticket.confirmation_number %>
+</p>
 </div>
+

@@ -13,7 +13,7 @@
 <% end %>
 
 <script>
-  document.addEventListener("DOMContentLoaded", function() {
+  
   var numberInput = document.getElementById("number_of_tickets");
   var totalPriceDisplay = document.getElementById("total_price");
   var pricePerTicket = parseFloat(numberInput.dataset.pricePerTicket);
@@ -23,5 +23,5 @@
     var totalPrice = numberOfTickets * pricePerTicket;
     totalPriceDisplay.textContent = "Total Price: $" + totalPrice.toFixed(2);
   });
-});
+
 </script>

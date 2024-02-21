@@ -1,6 +1,5 @@
 Rails.application.routes.draw do
-  get 'transactions/new'
-  get 'transactions/create'
+  
   # Sessions and Home
   get 'sessions/new'
   get 'home/index'
@@ -36,18 +35,24 @@ Rails.application.routes.draw do
   resources :reviews
   resources :rooms
   resources :attendees
+  resources :event_tickets
   resources :admins, only: [:show, :edit, :update]
 
   # Events, Transactions, and Event Tickets
   resources :events do
-    resources :transactions, only: [:new, :create]
-    get 'my_tickets', on: :collection
-    delete 'cancel_ticket', on: :member
+    post 'book_ticket', on: :member
+    resources :event_tickets, only: [:new, :create], shallow: true
+    get 'my_tickets', on: :collection  # To view tickets of the current user
+    delete 'cancel_ticket/:ticket_id', to: "events#cancel_ticket", as: 'event_cancel_ticket', on: :member
   end
   
   resources :event_tickets do
-    get :confirmation, on: :collection # This should not be expecting an ID
+    member do
+      get :confirmation # Now expecting an ID, making more sense for individual tickets
+      post :cancel
+    end
   end
+  
 
   resources :admins do
     collection do
