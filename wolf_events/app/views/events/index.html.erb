@@ -61,7 +61,7 @@
 </head>
 <body>
 
-<p style="color: green"><%= notice %></p>
+
 
 <h1>Events</h1>
 
@@ -70,7 +70,7 @@
     <strong>Event Name:</strong><%= text_field_tag :event_name %>
   </div>
   <div class="form-group">
-    <strong>Category:</strong><%= select_tag :category, options_for_select(['Concerts', 'Sports', 'Arts & Theatre', 'Misc.']), include_blank: true %>
+    <strong>Category:</strong><%= select_tag :category, options_for_select(['Concerts', 'Sports', 'Arts & Theatre', 'Miscellaneous/Family – Private']), include_blank: true %>
   </div>
   <div class="form-group">
     <strong>Date of the event:</strong><%= date_field_tag :date %>

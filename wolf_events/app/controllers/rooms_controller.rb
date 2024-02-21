@@ -73,14 +73,14 @@ class RoomsController < ApplicationController
       if @end_time.nil? || @start_time.nil? || @date.nil? || @extra.nil?
         flash.now[:alert] = "Cant be nill"
         respond_to do |format|
-        format.html { redirect_to new_event_path,notice: "Event was not created due to wrong time selections."}
+        format.html { redirect_to new_event_path,notice: "All date and time fields must be filled."}
         format.turbo_stream { render turbo_stream: turbo_stream.update("flash_messages", partial: "flash_messages") }
       end
     end
       if @end_time <= @start_time
         flash.now[:alert] = "End time must be after start time."
         respond_to do |format|
-        format.html { redirect_to new_event_path,notice: "Event was not created due to wrong time selections."}
+        format.html { redirect_to new_event_path,notice: "End time must be after start time."}
         format.turbo_stream { render turbo_stream: turbo_stream.update("flash_messages", partial: "flash_messages") }
       end
       end
@@ -97,7 +97,9 @@ class RoomsController < ApplicationController
           flash[:alert] = 'Could not update event times.'
         end
       end
-      @available_rooms = Room.all.select { |room| room.is_available?(@start_time, @end_time) }
+      @available_rooms = Room.all.select { |room| puts(room.location) 
+      room.is_available?(@date,@start_time, @end_time) }
+      puts(@available_rooms)
     end
   
 

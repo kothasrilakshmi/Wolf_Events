@@ -50,29 +50,31 @@ class AttendeesController < ApplicationController
 
   # DELETE /attendees/1 or /attendees/1.json
   def destroy
-    if(@attendee.email!="admin@gmail.com")
+    @attendee = Attendee.find(params[:id])
+  
+    # Prevent deletion if the attendee is an admin
+    if @attendee.email == "admin@gmail.com"
+      flash[:alert] = "Cannot destroy Admin."
+      redirect_to @attendee and return
+    end
+  
+    # Proceed to destroy the attendee
     @attendee.destroy!
-    respond_to do |format|
-      
-      if(logged_in?)
-        puts("Deleting own profile")
-        session[:attendee_id] = nil
-        puts(session[:attendee_id])
-        redirect_to root_url
-      else
+  
+    # If the logged-in attendee is the one being destroyed, log them out
+    if logged_in? && current_user == @attendee
+      reset_session
+      flash[:notice] = "Profile deleted and logged out."
+      redirect_to root_url
+    else
+      # Respond to HTML and JSON formats accordingly
+      respond_to do |format|
         format.html { redirect_to attendees_url, notice: "Attendee was successfully destroyed." }
         format.json { head :no_content }
       end
     end
-  
-else
-  respond_to do |format|
-  format.html { redirect_to attendee_url(@attendee), notice: "Cannot destroy Admin." }
-  format.json { head :no_content }
   end
-end
-end
-
+  
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_attendee

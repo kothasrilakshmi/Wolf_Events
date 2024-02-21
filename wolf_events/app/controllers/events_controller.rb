@@ -61,17 +61,6 @@ class EventsController < ApplicationController
     end
   end
 
-  def room_availability
-    # Check for any existing events in the same room and on the same date that overlap with the new event's timing
-    overlapping_events = Event.where(room_id: room_id, date: date)
-                              .where.not(id: id) # Exclude self for existing records
-                              .where('(start_time < ? AND end_time > ?) OR (start_time < ? AND end_time > ?)', end_time, start_time, start_time, end_time)
-  
-    if overlapping_events.exists?
-      errors.add(:base, 'The room is already reserved for the selected time slot on this date.')
-    end
-  end
-  
   # PATCH/PUT /events/1 or /events/1.json
   def update
     respond_to do |format|
@@ -88,12 +77,21 @@ class EventsController < ApplicationController
 
   # DELETE /events/1 or /events/1.json
   def destroy
+    @event.event_tickets.destroy_all
+    @event.reviews.destroy_all
     @event.destroy!
 
     respond_to do |format|
       format.html { redirect_to events_url, notice: "Event was successfully destroyed." }
       format.json { head :no_content }
     end
+
+    rescue ActiveRecord::InvalidForeignKey => e
+      # Handle the case where the event cannot be deleted due to foreign key constraints
+      respond_to do |format|
+        format.html { redirect_to @event, alert: 'Event cannot be deleted because it has associated records.' }
+        format.json { render json: { error: e.message }, status: :unprocessable_entity }
+      end
   end
 
   def my_tickets
