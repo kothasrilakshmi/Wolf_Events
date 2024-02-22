@@ -20,15 +20,17 @@ class EventTicketsController < ApplicationController
 
   # GET /event_tickets/new
   def new
+    @attendees = Attendee.all
     @event_ticket = EventTicket.new
   end
 
   def attendee_tickets
-    @event_tickets = EventTicket.all.select { |ticket| ticket.attendee_id==current_user.id }
+    @event_tickets = EventTicket.all.select { |ticket| ticket.attendee_id==current_user.id or ticket.booked_for==current_user.id }
   end
 
   # GET /event_tickets/1/edit
   def edit
+    @attendees = Attendee.all
     @event_ticket = EventTicket.find(params[:id])
     @num_tickets = @event_ticket.number_of_tickets
     @event = Event.find_by(id: @event_ticket.event_id) if @event_ticket.event_id.present?
@@ -37,6 +39,7 @@ class EventTicketsController < ApplicationController
 
   # POST /event_tickets
   def create
+    @attendees = Attendee.all
     @event_ticket = EventTicket.new(event_ticket_params.merge(event: @event, attendee: current_user))
     # Generate a unique confirmation number
     @event_ticket.confirmation_number = generate_confirmation_number
@@ -52,6 +55,7 @@ class EventTicketsController < ApplicationController
   end
   
   def update
+    @attendees = Attendee.all
     @event = Event.find_by(id: @event_ticket.event_id) if @event_ticket.event_id.present?
     @event_ticket.confirmation_number = generate_confirmation_number
     @old_number_of_tickets = @event_ticket.number_of_tickets.to_i
@@ -128,6 +132,6 @@ class EventTicketsController < ApplicationController
     end
 
     def event_ticket_params
-      params.require(:event_ticket).permit(:number_of_tickets, :attendee_id, :event_id)
+      params.require(:event_ticket).permit(:number_of_tickets, :attendee_id, :event_id,:booked_for)
     end
 end

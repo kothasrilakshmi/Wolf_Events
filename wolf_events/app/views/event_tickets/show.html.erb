@@ -5,7 +5,8 @@
   <p><strong>Event:</strong> <%= @event_ticket.event.name %></p>
   <p><strong>Date:</strong> <%= @event_ticket.event.date %></p>
   <p><strong>Number of Tickets:</strong> <%= @event_ticket.number_of_tickets %></p>
-  <p><strong>Attendee:</strong> <%= @event_ticket.attendee.name %></p>
+  <p><strong>Booked By:</strong> <%= @event_ticket.attendee.name %></p>
+  <p><strong>Booked For:</strong> <%= Attendee.find_by_id(@event_ticket.booked_for).name %></p>
   <p><strong>Room:</strong> <%= @event_ticket.event.room.location %></p>
   <p><strong>Confirmation Number:</strong> <%= @event_ticket.confirmation_number %></p>
   <% if current_user.id == @event_ticket.attendee.id || current_user.email == "admin@gmail.com" %>

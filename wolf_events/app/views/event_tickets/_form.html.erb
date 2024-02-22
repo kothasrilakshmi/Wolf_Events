@@ -15,6 +15,11 @@
     <%= form.hidden_field :attendee_id, value: @event_ticket[:attendee_id] %>
   </div>
   <div>
+  <%= form.label :Booking on the Name of:, "Attendee" %>
+  <%= form.select :attendee_id, @attendees.collect { |a| [a.name, a.id] }, { prompt: 'Select Attendee' }, { class: 'form-control' } %>
+</div>
+
+  <div>
   <%= form.hidden_field :event_id, value: @event_ticket[:event_id] %>
 </div>
 <div>

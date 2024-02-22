@@ -6,6 +6,7 @@
   <p>Thank you for booking! Here are your ticket details:</p>
   <p>Event: <%= @last_ticket.event.name %></p>
   <p>Date: <%= @last_ticket.event.date %></p>
+  <p>Booked For: <%= Attendee.find_by_id(@last_ticket.booked_for).name%></p>
   <p>Number of Tickets: <%= @last_ticket.number_of_tickets %></p>
   <p>Confirmation Number: <%= @last_ticket.confirmation_number %></p> <!-- Display the confirmation number -->
 <% else %>

@@ -1,6 +1,11 @@
 <h1>Book Tickets for <%= @event.name %></h1>
 
 <%= form_with model: [@event, @event_ticket], id: "booking_form", local: true do |f| %>
+  <div>
+  <%= f.label :booked_for, "Attendee" %>
+  <%= f.select :booked_for, @attendees.collect { |a| [a.name, a.id] }, { selected: current_user.id }, { class: 'form-control' } %>
+</div>
+
   <div class="field">
     <%= f.label :number_of_tickets, "Number of tickets" %>
     <%= f.number_field :number_of_tickets, min: 1, max: @event.seats_left, id: "number_of_tickets", data: { price_per_ticket: @event.ticket_price } %>

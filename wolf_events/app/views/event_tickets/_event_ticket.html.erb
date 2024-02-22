@@ -1,7 +1,12 @@
 <div id="<%= dom_id event_ticket %>">
 <p>
-  <strong>Attendee:</strong>
+  <strong>Booked By:</strong>
   <%= Attendee.find(event_ticket.attendee_id).name %>
+</p>
+
+<p>
+  <strong>Booked For:</strong>
+  <%= Attendee.find_by_id(event_ticket.booked_for)? Attendee.find(event_ticket.booked_for).name : 'N/A' %>
 </p>
 
 <p>

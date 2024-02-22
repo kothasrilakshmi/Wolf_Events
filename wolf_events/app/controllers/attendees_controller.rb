@@ -7,7 +7,8 @@ class AttendeesController < ApplicationController
     @attendees = Attendee.all
   end
   def booked_events
-    Event.joins(:event_tickets).where(event_tickets: { attendee_id: self.id })
+    Event.find_by_id(EventTicket.where("booked_for=?",current_user.id).event_id)
+    Event
   end
   # GET /attendees/1 or /attendees/1.json
   def show
@@ -54,7 +55,10 @@ class AttendeesController < ApplicationController
     @event_name = params[:event_name] if params[:event_name].present?
     @event = Event.find_by(name: params[:event_name]) if params[:event_name].present?
   if @event
-    @attendees = Attendee.joins(:event_tickets).where(event_tickets: { event_id: @event.id })
+    @event_tickets =  EventTicket.where(event_id: @event.id)
+    attendee_ids = @event_tickets.pluck(:booked_for)
+    @attendees = Attendee.where(id: attendee_ids)
+
   end
   end
 
@@ -69,6 +73,7 @@ class AttendeesController < ApplicationController
     end
   
     # Proceed to destroy the attendee
+    EventTicket.where("booked_for =?",@attendee.id).destroy_all
     @attendee.destroy!
   
     # If the logged-in attendee is the one being destroyed, log them out

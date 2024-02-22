@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2024_02_17_212337) do
+ActiveRecord::Schema[7.1].define(version: 2024_02_22_192816) do
   create_table "admins", force: :cascade do |t|
     t.string "email"
     t.string "password_digest"
@@ -42,6 +42,7 @@ ActiveRecord::Schema[7.1].define(version: 2024_02_17_212337) do
     t.datetime "updated_at", null: false
     t.integer "number_of_tickets"
     t.integer "transaction_id"
+    t.integer "booked_for"
     t.index ["transaction_id"], name: "index_event_tickets_on_transaction_id"
   end
 

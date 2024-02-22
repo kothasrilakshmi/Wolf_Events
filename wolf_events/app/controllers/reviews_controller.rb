@@ -32,7 +32,7 @@ class ReviewsController < ApplicationController
   def new
     @review = Review.new
     #@review.attendee_id = current_user.id if current_user.id.present?
-    @events = current_user.booked_events.where('date < ?', Date.today)
+    @events = current_user.booked_events.where('date <= ? and end_time <?', Date.today,Time.now)
               .where(category: ALLOWED_CATEGORIES)
     # @events = Event.joins(:event_tickets)
     #            .where(event_tickets: { attendee_id: current_user.id })
