@@ -48,6 +48,10 @@ class AttendeesController < ApplicationController
     end
   end
 
+  def search_events_by_attendeename
+    @attendee = Attendee.all
+  end
+
   # DELETE /attendees/1 or /attendees/1.json
   def destroy
     @attendee = Attendee.find(params[:id])

@@ -9,6 +9,8 @@ class EventsController < ApplicationController
     @events = @events.where(category: params[:category]) if params[:category].present?
     @events = @events.where(date: params[:date]) if params[:date].present?
     @events = @events.where('ticket_price <= ?', params[:max_price]) if params[:max_price].present?
+    @valid_events = Event.all.select { |event| 
+    event.is_valid_event?(event.date,event.end_time,event.seats_left) }
   end
 
   # GET /events/1 or /events/1.json

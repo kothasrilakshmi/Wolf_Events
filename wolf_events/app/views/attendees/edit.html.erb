@@ -16,11 +16,12 @@
       </ul>
     </div>
   <% end %>
-  <% if attendee.email!="admin@gmail.com" %>
   <div>
     <%= form.label :name, style: "display: block" %>
     <%= form.text_field :name %>
   </div>
+  <% if attendee.email!="admin@gmail.com" %>
+  
 
   <div>
     <%= form.label :email, style: "display: block" %>
@@ -32,6 +33,7 @@
     <%= form.password_field :password %>
   </div>
 <% end %>
+
 
   <div>
     <%= form.label :phone, style: "display: block" %>
