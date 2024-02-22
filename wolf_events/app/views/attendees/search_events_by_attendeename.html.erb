@@ -1,0 +1,7 @@
+<h1>Search who attended the events</h1>
+<%= form_tag search_events_by_attendeename_path, method: :get do %>
+    <div class="form-group">
+      <strong>Event Name:</strong><%= text_field_tag :event_name %>
+    </div>
+    <%= submit_tag 'Search', class: 'btn-search' %>
+<% end %>

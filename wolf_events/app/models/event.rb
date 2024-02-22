@@ -15,6 +15,11 @@ class Event < ApplicationRecord
   validate :seats_left_not_greater_than_capacity
   validate :end_time_after_start_time
 
+  def is_valid_event?(date,time,seats_left)
+    datetime = DateTime.parse("#{date.strftime('%Y-%m-%d')} #{time.strftime('%H:%M:%S')}")
+    return datetime > DateTime.now && seats_left > 0
+  end
+
   private
 
   def seats_left_not_greater_than_capacity
@@ -28,4 +33,7 @@ class Event < ApplicationRecord
       errors.add(:end_time, "must be after the start time")
     end
   end
+
+  
+  
 end

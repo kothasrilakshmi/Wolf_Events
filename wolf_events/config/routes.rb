@@ -11,6 +11,7 @@ Rails.application.routes.draw do
   get 'rooms/search', to: 'rooms#search', as: 'search_rooms'
   get 'rooms/available', to: 'rooms#available', as: 'available_rooms'
   get 'rooms/select_room', to: 'rooms#select_room', as: 'select_room'
+  get 'attendees/search_events_by_attendeename', to: 'attendees#search_events_by_attendeename', as: 'search_events_by_attendeename'
   resources :rooms
   resources :event_tickets
   resources :events do
