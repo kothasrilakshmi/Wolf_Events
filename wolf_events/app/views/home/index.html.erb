@@ -53,6 +53,8 @@
         <%= link_to "View all reviews", reviews_path %> ||
         <%= link_to "View all rooms" , rooms_path %> ||
         <%= link_to "View all booked tickets", event_tickets_path %> ||
+        <%= link_to "View my booking history", attendee_tickets_path %>
+        
     <% else %>
       <p><%= link_to "View your Profile", attendee_path(current_user) %></p>
       <p><%= link_to "View all events", events_path %></p>

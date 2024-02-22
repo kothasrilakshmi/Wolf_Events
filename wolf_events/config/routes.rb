@@ -9,6 +9,7 @@ Rails.application.routes.draw do
   get 'rooms/select_room', to: 'rooms#select_room', as: 'select_room'
   get 'attendees/search_events_by_attendeename', to: 'attendees#search_events_by_attendeename', as: 'search_events_by_attendeename'
   resources :rooms
+  get 'event_tickets/attendee_tickets', to: 'event_tickets#attendee_tickets', as: 'attendee_tickets'
   resources :event_tickets
   resources :events do
     post 'book_ticket', on: :member

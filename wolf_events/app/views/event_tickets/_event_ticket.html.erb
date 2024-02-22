@@ -10,6 +10,17 @@
 </p>
 
 <p>
+  <strong>Date:</strong>
+  <%= Event.find(event_ticket.event_id).date %>
+</p>
+
+<p>
+  <strong>Number of Tickets:</strong>
+  <%= event_ticket.number_of_tickets %>
+</p>
+
+
+<p>
   <strong>Room:</strong>
   <%= Room.find(Event.find(event_ticket.event_id).room_id).location %>
 </p>

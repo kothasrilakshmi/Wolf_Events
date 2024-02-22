@@ -8,8 +8,9 @@
   <p><strong>Attendee:</strong> <%= @event_ticket.attendee.name %></p>
   <p><strong>Room:</strong> <%= @event_ticket.event.room.location %></p>
   <p><strong>Confirmation Number:</strong> <%= @event_ticket.confirmation_number %></p>
-  <%# Include any other details about the ticket that you want to show %>
-  
+  <% if current_user.id == @event_ticket.attendee.id %>
+    <%= button_to "Cancel Ticket", @event_ticket, method: :delete %> 
+  <% end %>
   <%= link_to 'Back to Tickets', event_tickets_path %>
 <% else %>
   <p>Ticket not found.</p>

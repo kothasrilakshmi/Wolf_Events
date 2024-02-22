@@ -2,10 +2,8 @@ require 'securerandom'
 
 
 class EventTicketsController < ApplicationController
-  before_action :set_event_ticket, only: [:show, :edit, :update, :destroy, :cancel]
+  before_action :set_event_ticket, only: [:show, :edit, :update, :destroy]
   before_action :set_event, only: [:new, :create]
-  before_action :check_admin, only: [:edit, :update, :destroy]
-  before_action :check_ticket_owner, only: [:cancel]
   before_action :generate_confirmation_number, only: [:create, :update]
 
 
@@ -16,14 +14,17 @@ class EventTicketsController < ApplicationController
 
   # GET /event_tickets/1
   
-  def show
-      
+  def show  
   end
   
 
   # GET /event_tickets/new
   def new
     @event_ticket = EventTicket.new
+  end
+
+  def attendee_tickets
+    @event_tickets = EventTicket.all.select { |ticket| ticket.attendee_id==current_user.id }
   end
 
   # GET /event_tickets/1/edit
@@ -61,8 +62,22 @@ class EventTicketsController < ApplicationController
   
   # DELETE /event_tickets/1
   def destroy
-    @event_ticket.destroy
-    redirect_to event_tickets_url, notice: 'Event ticket was successfully destroyed.'
+    @event = @event_ticket.event
+    @tickets_num = @event_ticket.number_of_tickets
+    @event_ticket.destroy!
+    @event.seats_left = @event.seats_left + @tickets_num
+    if @event.save
+      # If the event saves successfully
+      flash[:notice] = 'Event seats updated'
+    else
+      # If the event does not save successfully
+      flash[:alert] = 'Could not update event times.'
+    end
+
+    respond_to do |format|
+      format.html { redirect_to event_tickets_url, notice: "Event ticket was successfully destroyed." }
+      format.json { head :no_content }
+    end
   end
 
   # POST /event_tickets/1/cancel
@@ -80,20 +95,16 @@ class EventTicketsController < ApplicationController
     # You may want to add checks to ensure the correct user is accessing the ticket, etc.
   end
 
-  private
-
-  def set_event_ticket
-    @event_ticket = EventTicket.find_by(id: params[:id])
-    unless @event_ticket
-      redirect_to events_path, alert: "Ticket not found."
-    end
-  end
-
   def generate_confirmation_number
     loop do
       random_number = SecureRandom.hex(10) # This generates a random hex string.
       break random_number unless EventTicket.exists?(confirmation_number: random_number)
     end
+  end
+  private
+
+  def set_event_ticket
+    @event_ticket = EventTicket.find(params[:id]) 
   end
 
     def set_event
@@ -102,13 +113,5 @@ class EventTicketsController < ApplicationController
 
     def event_ticket_params
       params.require(:event_ticket).permit(:number_of_tickets, :attendee_id, :event_id)
-    end
-
-    def check_admin
-      redirect_to(root_url, alert: "You're not authorized to perform this action.") unless current_user.admin?
-    end
-
-    def check_ticket_owner
-      redirect_to(root_url, alert: "You're not authorized to perform this action.") unless current_user == @event_ticket.attendee || current_user.admin?
     end
 end
