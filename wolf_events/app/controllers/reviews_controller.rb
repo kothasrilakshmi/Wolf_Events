@@ -1,5 +1,6 @@
 class ReviewsController < ApplicationController
-  before_action :set_review, only: %i[ show edit update destroy ]
+  before_action :set_review, only: %i[show edit update destroy]
+  before_action :authorized, only: [:new, :create, :edit, :update, :destroy]
 
   # GET /reviews or /reviews.json
   def index
@@ -28,7 +29,7 @@ class ReviewsController < ApplicationController
   # GET /reviews/new
   def new
     @review = Review.new
-    @review.attendee_id = current_user.id if current_user.id.present?
+    #@review.attendee_id = current_user.id if current_user.id.present?
     @events = current_user.booked_events.where('date < ?', Date.today)
     # @events = Event.joins(:event_tickets)
     #            .where(event_tickets: { attendee_id: current_user.id })
@@ -51,18 +52,28 @@ class ReviewsController < ApplicationController
   # POST /reviews or /reviews.json
   def create
     @review = Review.new(review_params)
-    #@event = Event.find_by(id: params[:event_id])
     @review.attendee = current_user if current_user
+  
+    # Check if the current user has attended the event and if the event is in the past
+    unless current_user.booked_events.where(id: @review.event_id).where('date < ?', Date.today).exists?
+      flash.now[:alert] = "You can only review events that you have attended."
+      @events = current_user.booked_events.where('date < ?', Date.today)
+      render :new and return
+    end
+  
     respond_to do |format|
       if @review.save
         format.html { redirect_to event_url(@review.event), notice: "Review was successfully created." }
         format.json { render :show, status: :created, location: @review }
       else
+        # If review doesn't save, re-fetch the events for the form
+        @events = current_user.booked_events.where('date < ?', Date.today)
         format.html { render :new, status: :unprocessable_entity }
         format.json { render json: @review.errors, status: :unprocessable_entity }
       end
     end
   end
+  
 
   # PATCH/PUT /reviews/1 or /reviews/1.json
   def update
