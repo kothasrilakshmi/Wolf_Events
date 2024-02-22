@@ -56,6 +56,7 @@
     <% else %>
       <p><%= link_to "View your Profile", attendee_path(current_user) %></p>
       <p><%= link_to "View all events", events_path %></p>
+      <p><%= link_to 'My Reviews', my_reviews_reviews_path %></p>
     <% end %>
     <p><%= link_to "Logout", logout_path, style: "color: red; font-weight: bold;" %></p>
   <% else %>

@@ -3,7 +3,11 @@ Rails.application.routes.draw do
   # Sessions and Home
   get 'sessions/new'
   get 'home/index'
-  resources :reviews
+  resources :reviews do
+    collection do
+      get :my_reviews
+    end
+  end
   get 'rooms/search', to: 'rooms#search', as: 'search_rooms'
   get 'rooms/available', to: 'rooms#available', as: 'available_rooms'
   get 'rooms/select_room', to: 'rooms#select_room', as: 'select_room'
