@@ -6,7 +6,9 @@ class AttendeesController < ApplicationController
   def index
     @attendees = Attendee.all
   end
-
+  def booked_events
+    Event.joins(:event_tickets).where(event_tickets: { attendee_id: self.id })
+  end
   # GET /attendees/1 or /attendees/1.json
   def show
   end

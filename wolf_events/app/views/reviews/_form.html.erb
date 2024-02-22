@@ -16,8 +16,8 @@
   </div>
 
   <div>
-    <%= form.label :event_name, style: "display: block" %>
-    <%= form.collection_select :event_id, @events, :id, :name, { include_blank: true }, { required: true } %>
+    <%= form.label :event_id, 'Event name' %>
+    <%= form.collection_select :event_id, @events, :id, :name, { include_blank: 'Select Event' }, { required: true } %>
   </div>
 
   <div>

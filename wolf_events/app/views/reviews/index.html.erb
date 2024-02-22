@@ -15,11 +15,15 @@
 <h1>Reviews</h1>
 
 <div id="reviews">
-  <% @reviews.each do |review| %>
-    <%= render review %>
-    <p>
-      <%= link_to "Show this review", review %>
-    </p>
+  <% if @reviews.any? %>
+    <% @reviews.each do |review| %>
+      <%= render review %>
+      <p>
+        <%= link_to "Show this review", review %>
+      </p>
+    <% end %>
+  <% else %>
+    <p>No reviews found.</p>
   <% end %>
 </div>
 

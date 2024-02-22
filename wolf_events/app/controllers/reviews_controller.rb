@@ -3,17 +3,21 @@ class ReviewsController < ApplicationController
 
   # GET /reviews or /reviews.json
   def index
-    @reviews = Review.all
-
-    
-    if params[:attendee_email].present?
-      # Assuming you have a name field in your attendee model
-      @reviews = @reviews.joins(:attendee).where("LOWER(attendees.email) LIKE LOWER(?)", "%#{params[:attendee_email]}%")
-    end
-
-    if params[:event_name].present?
-      # Assuming you have a name field in your event model
-      @reviews = @reviews.joins(:event).where("LOWER(events.name) LIKE LOWER(?)", "%#{params[:event_name]}%")
+    if params[:my_reviews]
+      # Fetches only the current user's reviews
+      @reviews = current_user.reviews
+      puts(@reviews)
+    else
+      
+      # Fetches all reviews or filters them based on search parameters
+      @reviews = Review.all
+      if params[:attendee_email].present?
+        @reviews = @reviews.joins(:attendee).where("LOWER(attendees.email) LIKE LOWER(?)", "%#{params[:attendee_email]}%")
+      end
+  
+      if params[:event_name].present?
+        @reviews = @reviews.joins(:event).where("LOWER(events.name) LIKE LOWER(?)", "%#{params[:event_name]}%")
+      end
     end
   end
 
@@ -25,16 +29,23 @@ class ReviewsController < ApplicationController
   def new
     @review = Review.new
     @review.attendee_id = current_user.id if current_user.id.present?
-    @events = Event.joins(:event_tickets)
-               .where(event_tickets: { attendee_id: current_user.id })
-               #.where('events.date < ?', Date.today)
+    @events = current_user.booked_events.where('date < ?', Date.today)
+    # @events = Event.joins(:event_tickets)
+    #            .where(event_tickets: { attendee_id: current_user.id })
+    #            .where('events.date < ?', Date.today)
 
    
   end
 
   # GET /reviews/1/edit
   def edit
-    @review.attendee_id = current_user.id if current_user.id.present?
+    @review = Review.find(params[:id])
+    if current_user.id != @review.attendee_id
+      redirect_to reviews_path, alert: "You can only edit your own reviews."
+    else
+      # Fetch events that are booked by the current user and have already been completed
+      @events = current_user.booked_events.where('date < ?', Date.today)
+    end
   end
 
   # POST /reviews or /reviews.json
@@ -76,6 +87,13 @@ class ReviewsController < ApplicationController
       format.json { head :no_content }
     end
   end
+
+  #my_reviews
+def my_reviews
+  @reviews = Review.where(attendee: current_user)
+  render :index
+end
+
 
   private
     # Use callbacks to share common setup or constraints between actions.
