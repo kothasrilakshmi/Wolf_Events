@@ -1,35 +1,23 @@
 <p style="color: green"><%= notice %></p>
 
-<%= render @event %>
-
-<% if @event.seats_left > 0 %>
-  <%= form_with url: book_ticket_event_path(@event), id: "booking_form", method: :post do |f| %>
-    <div class="field">
-      <%= label_tag :number_of_tickets, "Number of tickets" %>
-      <%= number_field_tag :number_of_tickets, 1, min: 1, max: @event.seats_left, id: "number_of_tickets", data: { price_per_ticket: @event.ticket_price } %>
-    </div>
-
-    <p id="total_price">Total Price: $0</p>
-
-    <div class="actions">
-      <%= submit_tag "Book Tickets", class: 'btn btn-primary' %>
-    </div>
-  <% end %>
+<% if @event_ticket.present? %>
+  <h2>Ticket Details</h2>
+  <p><strong>Event:</strong> <%= @event_ticket.event.name %></p>
+  <p><strong>Date:</strong> <%= @event_ticket.event.date %></p>
+  <p><strong>Number of Tickets:</strong> <%= @event_ticket.number_of_tickets %></p>
+  <p><strong>Attendee:</strong> <%= @event_ticket.attendee.name %></p>
+  <p><strong>Room:</strong> <%= @event_ticket.event.room.location %></p>
+  <p><strong>Confirmation Number:</strong> <%= @event_ticket.confirmation_number %></p>
+  <%# Include any other details about the ticket that you want to show %>
+  
+  <%= link_to 'Back to Tickets', event_tickets_path %>
 <% else %>
-  <p>This event is sold out.</p>
+  <p>Ticket not found.</p>
+  <%= link_to 'Back to Events', events_path %>
 <% end %>
-
-<% if current_user.email == "admin@gmail.com" %>
-  <div>
-    <%= link_to "Edit this event", edit_event_path(@event) %> ||
-    <%= button_to "Destroy this event", @event, method: :delete %>
-  </div>
-<% end %>
-
-<%= link_to "Back to events", events_path %>
 
 <script>
-  // JavaScript to update the total price based on the number of tickets
+  
   document.addEventListener('turbolinks:load', function() {
     const numberInput = document.getElementById('number_of_tickets');
     const totalPriceDisplay = document.getElementById('total_price');

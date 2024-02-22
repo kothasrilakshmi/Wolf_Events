@@ -7,7 +7,7 @@
   <p>Event: <%= @last_ticket.event.name %></p>
   <p>Date: <%= @last_ticket.event.date %></p>
   <p>Number of Tickets: <%= @last_ticket.number_of_tickets %></p>
-  <!-- Include other details you want to show -->
+  <p>Confirmation Number: <%= @last_ticket.confirmation_number %></p> <!-- Display the confirmation number -->
 <% else %>
   <p>Could not find your ticket details.</p>
 <% end %>
