@@ -2,6 +2,8 @@ class ReviewsController < ApplicationController
   before_action :set_review, only: %i[show edit update destroy]
   before_action :authorized, only: [:new, :create, :edit, :update, :destroy]
 
+  ALLOWED_CATEGORIES = ['Concerts', 'Sports', 'Arts & Theatre'].freeze
+
   # GET /reviews or /reviews.json
   def index
     if params[:my_reviews]
@@ -31,6 +33,7 @@ class ReviewsController < ApplicationController
     @review = Review.new
     #@review.attendee_id = current_user.id if current_user.id.present?
     @events = current_user.booked_events.where('date < ?', Date.today)
+              .where(category: ALLOWED_CATEGORIES)
     # @events = Event.joins(:event_tickets)
     #            .where(event_tickets: { attendee_id: current_user.id })
     #            .where('events.date < ?', Date.today)
@@ -54,23 +57,18 @@ class ReviewsController < ApplicationController
     @review = Review.new(review_params)
     @review.attendee = current_user if current_user
   
-    # Check if the current user has attended the event and if the event is in the past
-    unless current_user.booked_events.where(id: @review.event_id).where('date < ?', Date.today).exists?
-      flash.now[:alert] = "You can only review events that you have attended."
-      @events = current_user.booked_events.where('date < ?', Date.today)
-      render :new and return
-    end
-  
-    respond_to do |format|
+    event = Event.find_by(id: @review.event_id)
+    if ALLOWED_CATEGORIES.include?(event.category) && current_user.booked_events.include?(event) && event.date < Date.today
       if @review.save
-        format.html { redirect_to event_url(@review.event), notice: "Review was successfully created." }
-        format.json { render :show, status: :created, location: @review }
+        redirect_to event_url(@review.event), notice: "Review was successfully created."
       else
-        # If review doesn't save, re-fetch the events for the form
-        @events = current_user.booked_events.where('date < ?', Date.today)
-        format.html { render :new, status: :unprocessable_entity }
-        format.json { render json: @review.errors, status: :unprocessable_entity }
+        @events = current_user.booked_events.where('date < ?', Date.today).where(category: ALLOWED_CATEGORIES)
+        render :new, status: :unprocessable_entity
       end
+    else
+      flash.now[:alert] = "You can only review attended events in allowed categories."
+      @events = current_user.booked_events.where('date < ?', Date.today).where(category: ALLOWED_CATEGORIES)
+      render :new, status: :unprocessable_entity
     end
   end
   
