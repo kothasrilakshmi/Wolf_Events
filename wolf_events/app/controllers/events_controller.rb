@@ -9,7 +9,12 @@ class EventsController < ApplicationController
     @events = @events.where(category: params[:category]) if params[:category].present?
     @events = @events.where(date: params[:date]) if params[:date].present?
     @events = @events.where('ticket_price <= ?', params[:max_price]) if params[:max_price].present?
-    @valid_events = Event.all.select { |event| 
+    @valid_events = Event.all
+    @valid_events = @valid_events.where(name: params[:event_name]) if params[:event_name].present?
+    @valid_events = @valid_events.where(category: params[:category]) if params[:category].present?
+    @valid_events = @valid_events.where(date: params[:date]) if params[:date].present?
+    @valid_events = @valid_events.where('ticket_price <= ?', params[:max_price]) if params[:max_price].present?
+    @valid_events = @valid_events.all.select { |event| 
     event.is_valid_event?(event.date,event.end_time,event.seats_left) }
   end
 
