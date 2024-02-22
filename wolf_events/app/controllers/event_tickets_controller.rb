@@ -29,6 +29,10 @@ class EventTicketsController < ApplicationController
 
   # GET /event_tickets/1/edit
   def edit
+    @event_ticket = EventTicket.find(params[:id])
+    @num_tickets = @event_ticket.number_of_tickets
+    @event = Event.find_by(id: @event_ticket.event_id) if @event_ticket.event_id.present?
+
   end
 
   # POST /event_tickets
@@ -38,7 +42,7 @@ class EventTicketsController < ApplicationController
     @event_ticket.confirmation_number = generate_confirmation_number
   
     if @event_ticket.save
-      @event.seats_left -= @event_ticket.number_of_tickets
+      @event.seats_left = @event.seats_left - @event_ticket.number_of_tickets
       @event.save
       # Redirect to the confirmation page with the ID of the newly created ticket
       redirect_to confirmation_event_ticket_path(@event_ticket), notice: "Event ticket was successfully created."
@@ -48,11 +52,23 @@ class EventTicketsController < ApplicationController
   end
   
   def update
-    # Generate a new unique confirmation number
+    @event = Event.find_by(id: @event_ticket.event_id) if @event_ticket.event_id.present?
     @event_ticket.confirmation_number = generate_confirmation_number
-  
+    @old_number_of_tickets = @event_ticket.number_of_tickets.to_i
+    @number_of_tickets = event_ticket_params[:number_of_tickets].to_i.to_i
+    @updated_tickets = @number_of_tickets - @old_number_of_tickets
     if @event_ticket.update(event_ticket_params)
-      redirect_to @event_ticket, notice: 'Event ticket was successfully updated.'
+        @event.seats_left  = @event.seats_left - @updated_tickets
+        @event.save
+        if @event.save
+          # If the event saves successfully
+          puts "Event seats updated #{@old_number_of_tickets} #{@number_of_tickets} #{@updated_tickets}"
+          flash[:notice] = 'Event seats updated'
+        else
+          # If the event does not save successfully
+          flash[:alert] = 'Could not update event seats.'
+        end
+      redirect_to confirmation_event_ticket_path(@event_ticket), notice: 'Event ticket was successfully updated.'
     else
       render :edit, status: :unprocessable_entity
     end

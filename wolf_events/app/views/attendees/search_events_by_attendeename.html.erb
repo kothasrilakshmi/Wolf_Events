@@ -5,3 +5,18 @@
     </div>
     <%= submit_tag 'Search', class: 'btn-search' %>
 <% end %>
+  <% if @attendees %>
+    <div id="attendees">
+    <h1> Attendees who attended <%= @event_name %>  </h1> 
+      <% @attendees.each  do |attendee| %>
+        <%= render attendee %>
+        <br>
+      <% end %>
+    </div>
+  <% end %>
+  <% if @event_name && !@attendees%>
+        <p>No event found with the name: <%= @event_name %> </p>
+  <% end %>
+
+
+    

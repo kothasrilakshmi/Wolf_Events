@@ -65,11 +65,11 @@ class RoomsController < ApplicationController
   
     def available
       @extra = params[:extra] if params[:extra].present?
-      @date = DateTime.parse(params[:date]).to_date if params[:date].present?
-      @start_time = DateTime.parse(params[:start_time]).strftime("%H:%M:%S") if params[:start_time].present?
-      @end_time = DateTime.parse(params[:end_time]).strftime("%H:%M:%S") if params[:end_time].present?
-      @start_time = DateTime.parse(@date.to_s+" "+@start_time.to_s) if params[:start_time].present?
-      @end_time = DateTime.parse(@date.to_s+" "+@end_time.to_s) if params[:end_time].present?
+      @date = DateTime.parse(params[:available_date]).to_date if params[:available_date].present?
+      @start_time = DateTime.parse(params[:available_start_time]).strftime("%H:%M:%S") if params[:available_start_time].present?
+      @end_time = DateTime.parse(params[:available_end_time]).strftime("%H:%M:%S") if params[:available_end_time].present?
+      @start_time = DateTime.parse(@date.to_s+" "+@start_time.to_s) if params[:available_start_time].present?
+      @end_time = DateTime.parse(@date.to_s+" "+@end_time.to_s) if params[:available_end_time].present?
       if @end_time.nil? || @start_time.nil? || @date.nil? || @extra.nil?
         flash.now[:alert] = "Cant be nill"
         respond_to do |format|
@@ -84,6 +84,9 @@ class RoomsController < ApplicationController
         format.turbo_stream { render turbo_stream: turbo_stream.update("flash_messages", partial: "flash_messages") }
       end
       end
+      @available_rooms = Room.all.select { |room| puts(room.location) 
+      room.is_available?(@date,@start_time, @end_time) }
+      puts(@available_rooms)
       if @extra != "new_record"
         @event = Event.find(@extra) 
         @event.date = DateTime.parse(@date.to_s)
@@ -97,9 +100,6 @@ class RoomsController < ApplicationController
           flash[:alert] = 'Could not update event times.'
         end
       end
-      @available_rooms = Room.all.select { |room| puts(room.location) 
-      room.is_available?(@date,@start_time, @end_time) }
-      puts(@available_rooms)
     end
   
 

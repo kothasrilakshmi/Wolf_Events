@@ -51,7 +51,11 @@ class AttendeesController < ApplicationController
   end
 
   def search_events_by_attendeename
-    @attendee = Attendee.all
+    @event_name = params[:event_name] if params[:event_name].present?
+    @event = Event.find_by(name: params[:event_name]) if params[:event_name].present?
+  if @event
+    @attendees = Attendee.joins(:event_tickets).where(event_tickets: { event_id: @event.id })
+  end
   end
 
   # DELETE /attendees/1 or /attendees/1.json

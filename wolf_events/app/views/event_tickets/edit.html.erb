@@ -1,10 +1,36 @@
 <h1>Editing event ticket</h1>
 
-<%= render "form", event_ticket: @event_ticket %>
+<%= form_with(model: @event_ticket) do |f| %>
 
-<br>
+  <div class="field">
+    <%= f.label :number_of_tickets, "Number of tickets" %>
+    <%= f.number_field :number_of_tickets, min: 1, max: @event.seats_left, id: "number_of_tickets", data: { price_per_ticket: @event.ticket_price } %>
+  </div>
+
+  <p id="total_price">Total Price: $0</p>
+
+  <div class="actions">
+    <%= f.submit "Purchase Tickets", class: 'btn btn-primary' %>
+  </div>
+<% end %>
 
 <div>
   <%= link_to "Show this event ticket", @event_ticket %> |
   <%= link_to "Back to event tickets", event_tickets_path %>
 </div>
+
+<script>
+  
+  var numberInput = document.getElementById("number_of_tickets");
+  var totalPriceDisplay = document.getElementById("total_price");
+  var pricePerTicket = parseFloat(numberInput.dataset.pricePerTicket);
+
+  numberInput.addEventListener("input", function() {
+    var numberOfTickets = parseInt(this.value, 10) || 0;
+    var totalPrice = numberOfTickets * pricePerTicket;
+    totalPriceDisplay.textContent = "Total Price: $" + totalPrice.toFixed(2);
+  });
+
+</script>
+
+
