@@ -26,7 +26,7 @@ Password: admin@123
 12. Search for room availability– While creating a new event click on the button “Find Available Rooms” after selecting the date, start time and end time. Available rooms in that time frame will be displayed. Select the room you want to reserve for that event.
 13. Book ticket – Admin can book a ticket for an event like an attendee by clicking on view all events , and select any event from upcoming events and purchase tickets for him or other attendees.
 
-![Local Image](wolf_events/img/admin_home.jpeg)
+
 
 ### Attendee
 
