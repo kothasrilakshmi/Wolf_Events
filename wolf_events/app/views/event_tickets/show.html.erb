@@ -1,6 +1,6 @@
 <p style="color: green"><%= notice %></p>
 <% if @event_ticket.present? %>
-  <%if @event_ticket.booked_for==current_user.id || @event_ticket.attendee.id==current_user.id %>
+  <%if @event_ticket.booked_for==current_user.id || @event_ticket.attendee.id==current_user.id || current_user.email == "admin@gmail.com"%>
   <h2>Ticket Details</h2>
   <p><strong>Event:</strong> <%= @event_ticket.event.name %></p>
   <p><strong>Date:</strong> <%= @event_ticket.event.date %></p>

@@ -1,12 +1,12 @@
 <% if @event_ticket.present? %>
-  <%if @event_ticket.booked_for==current_user.id || @event_ticket.attendee.id==current_user.id %>
+  <%if @event_ticket.booked_for==current_user.id || @event_ticket.attendee.id==current_user.id ||current_user.email == "admin@gmail.com" %>
 <h1>Editing event ticket</h1>
 
 <%= form_with(model: @event_ticket) do |f| %>
 
   <div class="field">
     <%= f.label :number_of_tickets, "Number of tickets" %>
-    <%= f.number_field :number_of_tickets, min: 1, max: @event.seats_left, id: "number_of_tickets", data: { price_per_ticket: @event.ticket_price } %>
+    <%= f.number_field :number_of_tickets, min: 1, max: @event.seats_left+@event_ticket.number_of_tickets, id: "number_of_tickets", data: { price_per_ticket: @event.ticket_price } %>
   </div>
 
   <p id="total_price">Total Price: $0</p>
