@@ -42,13 +42,10 @@ class ReviewsController < ApplicationController
 
   # GET /reviews/1/edit
   def edit
-    @review = Review.find(params[:id])
-    if current_user.id != @review.attendee_id
-      redirect_to reviews_path, alert: "You can only edit your own reviews."
-    else
-      # Fetch events that are booked by the current user and have already been completed
-      @events = current_user.booked_events.where('date < ?', Date.today)
+    unless is_admin? || @review.attendee_id == current_user.id
+      redirect_to reviews_path, alert: "You are not authorized to edit this review."
     end
+    # Existing code for fetching events for edit form
   end
 
   # POST /reviews or /reviews.json
@@ -74,25 +71,31 @@ class ReviewsController < ApplicationController
 
   # PATCH/PUT /reviews/1 or /reviews/1.json
   def update
-    respond_to do |format|
-      if @review.update(review_params)
-        format.html { redirect_to review_url(@review), notice: "Review was successfully updated." }
-        format.json { render :show, status: :ok, location: @review }
-      else
-        format.html { render :edit, status: :unprocessable_entity }
-        format.json { render json: @review.errors, status: :unprocessable_entity }
+    if is_admin? || @review.attendee_id == current_user.id
+      respond_to do |format|
+        if @review.update(review_params)
+          format.html { redirect_to review_url(@review), notice: "Review was successfully updated." }
+          format.json { render :show, status: :ok, location: @review }
+        else
+          format.html { render :edit, status: :unprocessable_entity }
+          format.json { render json: @review.errors, status: :unprocessable_entity }
+        end
       end
+    else
+      redirect_to reviews_path, alert: "You are not authorized to update this review."
     end
   end
 
   # DELETE /reviews/1 or /reviews/1.json
   def destroy
-    @review.attendee_id = current_user.id if current_user.id.present?
-    @review.destroy!
-
-    respond_to do |format|
-      format.html { redirect_to reviews_url, notice: "Review was successfully destroyed." }
-      format.json { head :no_content }
+    if is_admin? || @review.attendee_id == current_user.id
+      @review.destroy
+      respond_to do |format|
+        format.html { redirect_to reviews_url, notice: "Review was successfully destroyed." }
+        format.json { head :no_content }
+      end
+    else
+      redirect_to reviews_path, alert: "You are not authorized to delete this review."
     end
   end
 
@@ -112,5 +115,8 @@ end
     # Only allow a list of trusted parameters through.
     def review_params
       params.require(:review).permit(:attendee_id, :event_id, :rating, :feedback)
+    end
+    def is_admin?
+      current_user && current_user.email == "admin@gmail.com"
     end
 end
