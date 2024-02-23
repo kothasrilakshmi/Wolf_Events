@@ -1,7 +1,7 @@
 <p style="color: green"><%= notice %></p>
 <% if !current_user || current_user.email == "admin@gmail.com" %>
 <h1>Event tickets</h1>
-
+<%= link_to "New event ticket", events_path %>
 <div id="event_tickets">
   <% @event_tickets.each do |event_ticket| %>
     <%= render event_ticket %>
@@ -11,7 +11,7 @@
   <% end %>
 </div>
 
-<%= link_to "New event ticket", events_path %>
+
 <% else %>
   <%= current_user.name %> You are not allowed to perform this action !!!
 <% end %>

@@ -1,4 +1,9 @@
 class Room < ApplicationRecord
+
+  validates :location, presence: true
+  validates :capacity, presence: true
+
+
     has_many :events, dependent: :destroy
     def is_available?(date,start_time, end_time)
         start_time_only = start_time.to_time.change(year: 2000, month: 1, day: 1)
