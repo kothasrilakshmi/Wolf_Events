@@ -71,13 +71,19 @@ Each room can have only one event in a particular time frame.
 5. Start the server: rails server
 6. Access the application in your browser at http://localhost:3000
 
+### Testing
+
+To run rspec test case for controller and model (we have implemented for Sessions controller and Attendee model)
+run 'rails test test/models/attendee_test.rb' (to run test file for Attendee model)
+run 'rails test test/controllers\sessions_controller_test.rb' (to run test file for Sessions Controller).
+
 
 ## Contributors
-Sree Tulasi Shevva - sshevva@ncsu.edu
-Deepika Chowdary Patibandla- dpatibha2@ncsu.edu
-Sri Lakshmi Kotha- skotha2@ncsu.edu
+Sree Tulasi Shevva - sshevva@ncsu.edu. 
+Deepika Chowdary Patibandla- dpatibha2@ncsu.edu. 
+Sri Lakshmi Kotha- skotha2@ncsu.edu. 
 
-Please contact any of us regarding the WolfEvents project
+Please contact any of us regarding the WolfEvents project.
 
 
 
