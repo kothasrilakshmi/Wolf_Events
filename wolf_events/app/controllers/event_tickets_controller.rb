@@ -95,7 +95,7 @@ class EventTicketsController < ApplicationController
     end
 
     respond_to do |format|
-      format.html { redirect_to event_tickets_url, notice: "Event ticket was successfully destroyed." }
+      format.html { redirect_to attendee_tickets_url, notice: "Event ticket was successfully destroyed." }
       format.json { head :no_content }
     end
   end
@@ -104,9 +104,9 @@ class EventTicketsController < ApplicationController
   def cancel
     if @event_ticket.event.date > Date.today
       @event_ticket.destroy
-      redirect_to my_tickets_path, notice: 'Ticket was successfully canceled.'
+      redirect_to events_path, notice: 'Ticket was successfully canceled.'
     else
-      redirect_to my_tickets_path, alert: 'Past event tickets cannot be canceled.'
+      redirect_to events_path, alert: 'Past event tickets cannot be canceled.'
     end
   end
 
