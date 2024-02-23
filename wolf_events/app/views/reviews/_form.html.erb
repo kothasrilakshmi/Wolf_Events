@@ -16,9 +16,14 @@
   </div>
 
   <div>
+  <% if !@review.new_record? %>
+  <%= form.label :event_id, 'Event name' %> :
+    <%= Event.find_by(id: @review.event_id).name %>
+  <% else %>  
     <%= form.label :event_id, 'Event name' %>
     <%= form.collection_select :event_id, @events, :id, :name, { include_blank: 'Select Event' }, { required: true } %>
   </div>
+  <% end %>
 
   <div>
     <%= form.label :rating, style: "display: block" %>

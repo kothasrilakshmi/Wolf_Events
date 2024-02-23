@@ -1,3 +1,4 @@
+<% if !current_user || current_user.email == "admin@gmail.com" %>
 
 <%= render @room %>
 
@@ -7,3 +8,6 @@
 
   <%= button_to "Destroy this room", @room, method: :delete %>
 </div>
+<% else %>
+  <%= current_user.name %> You are not allowed to perform this action !!!
+<% end %>

@@ -1,3 +1,4 @@
+<% if current_user.email == "admin@gmail.com" %>
 <h1>Search Available Rooms</h1> 
 
 <%= form_with url: available_rooms_path, method: :get do |form| %>
@@ -18,4 +19,7 @@
 
 
   <%= form.submit "Find Available Rooms" %>
+<% end %>
+<% else %>
+<%= current_user.name %> You are not allowed to perform this action !!!
 <% end %>

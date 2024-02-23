@@ -1,4 +1,4 @@
-
+<% if !current_user || current_user.email == "admin@gmail.com" %>
 <h1>Rooms</h1>
 
 <div id="rooms">
@@ -11,3 +11,6 @@
 </div>
 
 <%= link_to "New room", new_room_path %>
+<% else %>
+  <%= current_user.name %> You are not allowed to perform this action !!!
+<% end %>

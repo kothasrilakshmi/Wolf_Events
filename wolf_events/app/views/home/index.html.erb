@@ -47,19 +47,19 @@
   <% if current_user %>
     <p>Welcome <%= current_user.name %>!!!</p>
     <% if current_user.email == "admin@gmail.com" %>
-        <%= link_to "View your Profile", attendee_path(current_user) %> ||
-        <%= link_to "View all attendees", attendees_path %> ||
-        <%= link_to "View all events", events_path %> ||
-        <%= link_to "View all reviews", reviews_path %> ||
-        <%= link_to "View all rooms" , rooms_path %> ||
-        <%= link_to "View all booked tickets", event_tickets_path %> ||
-        <%= link_to "View my booking history", attendee_tickets_path %> ||
+        <%= link_to "View your Profile", attendee_path(current_user) %> <br>
+        <%= link_to "View all attendees", attendees_path %> <br>
+        <%= link_to "View all events", events_path %> <br>
+        <%= link_to "View all reviews", reviews_path %> <br>
+        <%= link_to "View all rooms" , rooms_path %> <br>
+        <%= link_to "View all booked tickets", event_tickets_path %> <br>
+        <%= link_to "View my booking history", attendee_tickets_path %> <br>
         <%= link_to "Get Attendees by Event", search_events_by_attendeename_path %>
         
     <% else %>
-      <p><%= link_to "View your Profile", attendee_path(current_user) %></p>
-      <p><%= link_to "View all events", events_path %></p>
-      <p><%= link_to 'My Reviews', my_reviews_reviews_path %></p>
+      <p><%= link_to "View your Profile", attendee_path(current_user) %></br>
+      <p><%= link_to "View all events", events_path %></br>
+      <p><%= link_to 'My Reviews', my_reviews_reviews_path %></br>
       <%= link_to "View my booking history", attendee_tickets_path %> 
     <% end %>
     <p><%= link_to "Logout", logout_path, style: "color: red; font-weight: bold;" %></p>

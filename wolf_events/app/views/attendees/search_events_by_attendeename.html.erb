@@ -1,3 +1,4 @@
+<% if current_user.email == "admin@gmail.com" %>
 <h1>Search who attended the events</h1>
 <%= form_tag search_events_by_attendeename_path, method: :get do %>
     <div class="form-group">
@@ -17,6 +18,9 @@
   <% if @event_name && !@attendees%>
         <p>No event found with the name: <%= @event_name %> </p>
   <% end %>
+  <% else %>
+  <%= current_user.name %> You are not allowed to perform this action !!!
+<% end %>
 
 
     

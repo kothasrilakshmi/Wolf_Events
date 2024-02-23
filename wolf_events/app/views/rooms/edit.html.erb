@@ -1,3 +1,4 @@
+<% if !current_user || current_user.email == "admin@gmail.com" %>
 <h1>Editing room</h1>
 
 <%= render "form", room: @room %>
@@ -8,3 +9,6 @@
   <%= link_to "Show this room", @room %> |
   <%= link_to "Back to rooms", rooms_path %>
 </div>
+<% else %>
+  <%= current_user.name %> You are not allowed to perform this action !!!
+<% end %>

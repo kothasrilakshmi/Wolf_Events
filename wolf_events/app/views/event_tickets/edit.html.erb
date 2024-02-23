@@ -1,3 +1,5 @@
+<% if @event_ticket.present? %>
+  <%if @event_ticket.booked_for==current_user.id || @event_ticket.attendee.id==current_user.id %>
 <h1>Editing event ticket</h1>
 
 <%= form_with(model: @event_ticket) do |f| %>
@@ -10,7 +12,7 @@
   <p id="total_price">Total Price: $0</p>
 
   <div class="actions">
-    <%= f.submit "Purchase Tickets", class: 'btn btn-primary' %>
+    <%= f.submit "Update Tickets", class: 'btn btn-primary' %>
   </div>
 <% end %>
 
@@ -18,6 +20,11 @@
   <%= link_to "Show this event ticket", @event_ticket %> |
   <%= link_to "Back to event tickets", event_tickets_path %>
 </div>
+<% else %>
+  <p>Ticket not found or you are not authorised to edit this ticket</p>
+  <%= link_to 'Back to Events', events_path %>
+<% end %>
+<% end %>
 
 <script>
   

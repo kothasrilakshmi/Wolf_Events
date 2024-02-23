@@ -33,8 +33,7 @@ class ReviewsController < ApplicationController
     @review = Review.new
     #@review.attendee_id = current_user.id if current_user.id.present?
     @events = current_user.booked_events.where('date <= ? and end_time <?', Date.today,Time.now)
-              .where(category: ALLOWED_CATEGORIES)
-    # @events = Event.joins(:event_tickets)
+    .where(category: ALLOWED_CATEGORIES)
     #            .where(event_tickets: { attendee_id: current_user.id })
     #            .where('events.date < ?', Date.today)
 
@@ -58,7 +57,7 @@ class ReviewsController < ApplicationController
     @review.attendee = current_user if current_user
   
     event = Event.find_by(id: @review.event_id)
-    if ALLOWED_CATEGORIES.include?(event.category) && current_user.booked_events.include?(event) && event.date < Date.today
+    if ALLOWED_CATEGORIES.include?(event.category) && current_user.booked_events.include?(event) && event.date <= Date.today && event.end_time <= Time.now
       if @review.save
         redirect_to event_url(@review.event), notice: "Review was successfully created."
       else

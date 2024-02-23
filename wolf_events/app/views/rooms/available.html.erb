@@ -1,3 +1,4 @@
+<% if current_user.email == "admin@gmail.com" %>
 <% if @start_time.present? && @end_time.present? && @date.present?%>
 <h1>Available Rooms </h1>
 
@@ -18,4 +19,6 @@
 <%else %>
   <p>No date selected.</p>
 <% end %>
-
+<% else %>
+<%= current_user.name %> You are not allowed to perform this action !!!
+<% end %>

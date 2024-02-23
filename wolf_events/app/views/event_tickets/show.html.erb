@@ -1,6 +1,6 @@
 <p style="color: green"><%= notice %></p>
-
 <% if @event_ticket.present? %>
+  <%if @event_ticket.booked_for==current_user.id || @event_ticket.attendee.id==current_user.id %>
   <h2>Ticket Details</h2>
   <p><strong>Event:</strong> <%= @event_ticket.event.name %></p>
   <p><strong>Date:</strong> <%= @event_ticket.event.date %></p>
@@ -15,8 +15,9 @@
   <% end %>
   <%= link_to 'Back to Tickets', event_tickets_path %>
 <% else %>
-  <p>Ticket not found.</p>
+  <p>Ticket not found or you are not authorised to view this ticket</p>
   <%= link_to 'Back to Events', events_path %>
+<% end %>
 <% end %>
 
 <script>
