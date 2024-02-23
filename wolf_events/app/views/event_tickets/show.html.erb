@@ -9,14 +9,12 @@
   <p><strong>Booked For:</strong> <%= Attendee.find_by_id(@event_ticket.booked_for).name %></p>
   <p><strong>Room:</strong> <%= @event_ticket.event.room.location %></p>
   <p><strong>Confirmation Number:</strong> <%= @event_ticket.confirmation_number %></p>
-  <% if current_user.id == @event_ticket.attendee.id || current_user.email == "admin@gmail.com" %>
+  <% if current_user.id == @event_ticket.booked_for || current_user.id == @event_ticket.attendee.id || current_user.email == "admin@gmail.com" %>
   <%= link_to "Edit ticket", edit_event_ticket_path(@event_ticket) %>  
   <%= button_to "Cancel Ticket", @event_ticket, method: :delete %> 
   <% end %>
-  <%= link_to 'Back to Tickets', event_tickets_path %>
 <% else %>
   <p>Ticket not found or you are not authorised to view this ticket</p>
-  <%= link_to 'Back to Events', events_path %>
 <% end %>
 <% end %>
 

@@ -60,8 +60,8 @@
 <div>
   <%= link_to "Show this admin", @attendee %> 
 </div>
-<% end %>
-<% if current_user.email == @attendee.email %>
+
+<%elsif current_user.email == @attendee.email %>
 
 <h1>Editing attendee</h1>
 
