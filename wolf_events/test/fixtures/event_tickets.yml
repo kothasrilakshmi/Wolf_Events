@@ -1,13 +1,7 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
-
-one:
-  attendee_id: 1
-  event_id: 1
-  room_id: 1
-  confirmation_number: MyString
-
-two:
-  attendee_id: 1
-  event_id: 1
-  room_id: 1
-  confirmation_number: MyString
+ticket_one:
+  attendee_id: attendee_one.id
+  event_id: event_one.id
+  room_id: room_one.id
+  confirmation_number: "CONF12345"
+  number_of_tickets: 2
+  booked_for: attendee_one.id

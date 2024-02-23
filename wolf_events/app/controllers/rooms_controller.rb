@@ -70,19 +70,22 @@ class RoomsController < ApplicationController
       @end_time = DateTime.parse(params[:available_end_time]).strftime("%H:%M:%S") if params[:available_end_time].present?
       @start_time = DateTime.parse(@date.to_s+" "+@start_time.to_s) if params[:available_start_time].present?
       @end_time = DateTime.parse(@date.to_s+" "+@end_time.to_s) if params[:available_end_time].present?
-      if @end_time.nil? || @start_time.nil? || @date.nil? || @extra.nil?
+      if params[:available_date].blank? || params[:available_start_time].blank? || params[:available_end_time].blank? || @extra.nil?
         flash.now[:alert] = "Cant be nill"
         respond_to do |format|
-        format.html { redirect_to new_event_path,notice: "All date and time fields must be filled."}
-        format.turbo_stream { render turbo_stream: turbo_stream.update("flash_messages", partial: "flash_messages") }
+          format.html { redirect_to new_event_path,notice: "All date and time fields must be filled."}
+          format.turbo_stream { render turbo_stream: turbo_stream.update("flash_messages", partial: "flash_messages") }
+        end
+        return
       end
-    end
+      
       if @end_time <= @start_time
         flash.now[:alert] = "End time must be after start time."
         respond_to do |format|
-        format.html { redirect_to new_event_path,notice: "End time must be after start time."}
-        format.turbo_stream { render turbo_stream: turbo_stream.update("flash_messages", partial: "flash_messages") }
-      end
+          format.html { redirect_to new_event_path,notice: "End time must be after start time."}
+          format.turbo_stream { render turbo_stream: turbo_stream.update("flash_messages", partial: "flash_messages") }
+        end
+        return
       end
       @available_rooms = Room.all.select { |room| puts(room.location) 
       room.is_available?(@date,@start_time, @end_time) }

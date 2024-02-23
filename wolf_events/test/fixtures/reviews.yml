@@ -1,13 +1,5 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
-
-one:
-  attendee_id: 1
-  event_id: 1
-  rating: 1
-  feedback: MyText
-
-two:
-  attendee_id: 1
-  event_id: 1
-  rating: 1
-  feedback: MyText
+review_one:
+  attendee_id: attendee_one.id
+  event_id: event_one.id
+  rating: 5
+  feedback: "Great event!"

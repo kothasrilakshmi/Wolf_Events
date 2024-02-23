@@ -30,12 +30,13 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   root "home#index"
-  resources :sessions, only: [:new, :create, :destroy]
+ 
   
   # Sign up and Login/Logout
   get 'signup', to: "attendees#new", as: 'signup'
   get 'login', to: "sessions#new", as: 'login'
   get 'logout', to: "sessions#destroy", as: 'logout'
+  resources :sessions, only: [:new, :create, :destroy]
   
   # Reviews, Rooms, Attendees, and Admins
   resources :reviews

@@ -1,17 +1,7 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
-
-one:
-  email: MyString
-  password_digest: MyString
-  name: MyString
-  phone: MyString
-  address: MyText
-  credit_card_info: MyString
-
-two:
-  email: MyString
-  password_digest: MyString
-  name: MyString
-  phone: MyString
-  address: MyText
-  credit_card_info: MyString
+admin_one:
+  email: admin1@example.com
+  password_digest: <%= BCrypt::Password.create('admin1password') %>
+  name: Admin One
+  phone: "1234567890"
+  address: "123 Admin Street"
+  credit_card_info: "1111-2222-3333-4444"
