@@ -33,7 +33,7 @@ class ReviewsController < ApplicationController
     @review = Review.new
     #@review.attendee_id = current_user.id if current_user.id.present?
     @events = current_user.booked_events.where('date <= ? and end_time <?', Date.today,Time.now)
-    .where(category: ALLOWED_CATEGORIES)
+    .where(category: ALLOWED_CATEGORIES).distinct
     #            .where(event_tickets: { attendee_id: current_user.id })
     #            .where('events.date < ?', Date.today)
 

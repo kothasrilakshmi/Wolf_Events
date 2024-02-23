@@ -64,7 +64,9 @@
 
 
 <h1>Events</h1>
-
+<%= link_to "New event", new_event_path, class: 'event-link' %> 
+<br>
+<br>
 <%= form_tag events_path, method: :get do %>
   <div class="form-group">
     <strong>Event Name:</strong><%= text_field_tag :event_name %>
@@ -99,7 +101,7 @@
 </div>
 
 
-  <%= link_to "New event", new_event_path, class: 'btn btn-primary' %>
+  
 <% end %>
 <h1>Upcoming Events</h1>
 <div class="events-grid">

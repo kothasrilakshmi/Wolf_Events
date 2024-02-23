@@ -2,7 +2,7 @@
 
 <%= form_with model: [@event, @event_ticket], id: "booking_form", local: true do |f| %>
   <div>
-  <%= f.label :booked_for, "Attendee" %>
+  <%= f.label :booked_for, "Booking for" %>
   <%= f.select :booked_for, @attendees.collect { |a| ["#{a.name} - #{a.email}", a.id] }, { selected: current_user.id }, { class: 'form-control' } %>
 </div>
 
