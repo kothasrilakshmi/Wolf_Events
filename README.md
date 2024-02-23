@@ -59,6 +59,12 @@ Event ticket has the attributes Booked By (Attendee), Booked For (Attendee), Roo
 Room has the attributes location and capacity.
 Each room can have only one event in a particular time frame.
 
+### Miscellaneous
+1. All the date and times are stored in utc time zone in the database as per the ruby defaults 
+And the comparison is done with your system time 
+Therefore there may be a difference of few hours in showing up the upcoming events and for giving reviews for the compeleted events.
+2. While creating or editing a new event only date start time and end time fields can only be entered above the find available rooms button the date start time and end time fields below are readonly
+
 
 
 
@@ -73,15 +79,15 @@ Each room can have only one event in a particular time frame.
 
 ### Testing
 
-To run rspec test case for controller and model (we have implemented for Sessions controller and Attendee model)
-run 'rails test test/models/attendee_test.rb' (to run test file for Attendee model)
-run 'rails test test/controllers\sessions_controller_test.rb' (to run test file for Sessions Controller).
+To run rspec test case for controller and model (we have implemented for Sessions controller and Attendee model) <br>
+run 'rails test test/models/attendee_test.rb' (to run test file for Attendee model) <br>
+run 'rails test test/controllers\sessions_controller_test.rb' (to run test file for Sessions Controller). <br>
 
 
 ## Contributors
-Sree Tulasi Shevva - sshevva@ncsu.edu. 
-Deepika Chowdary Patibandla- dpatibha2@ncsu.edu. 
-Sri Lakshmi Kotha- skotha2@ncsu.edu. 
+Sree Tulasi Shevva - sshevva@ncsu.edu <br>
+Deepika Chowdary Patibandla- dpatibha2@ncsu.edu <br>
+Sri Lakshmi Kotha- skotha2@ncsu.edu <br>
 
 Please contact any of us regarding the WolfEvents project.
 
